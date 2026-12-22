@@ -15,8 +15,7 @@ export function ServicesAutoSlide() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
     let resumeAt = 0;
-    let timer: number | undefined;
-
+    
     const pause = () => { resumeAt = Date.now() + 6000; };
     const step = () => {
       if (!mq.matches || reduce.matches || !visible || Date.now() < resumeAt) return;
@@ -40,7 +39,7 @@ export function ServicesAutoSlide() {
     const events = ["touchstart", "pointerdown", "wheel", "keydown", "focusin"] as const;
     events.forEach((ev) => track.addEventListener(ev, pause, { passive: true }));
     track.addEventListener("touchend", pause, { passive: true });
-    timer = window.setInterval(step, 3200);
+    const timer = window.setInterval(step, 3200);
 
     return () => {
       io.disconnect();
