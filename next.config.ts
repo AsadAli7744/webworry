@@ -10,8 +10,9 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
-    // One canonical host: www.webworry.com permanently redirects to webworry.com.
-    return [{ source: "/:path*", has: [{ type: "host", value: "www.webworry.com" }], destination: "https://webworry.com/:path*", permanent: true }];
+    // One canonical host: webworry.com permanently redirects to www.webworry.com.
+    // The bare domain is forwarded to www at GoDaddy, so www must never redirect back.
+    return [{ source: "/:path*", has: [{ type: "host", value: "webworry.com" }], destination: "https://www.webworry.com/:path*", permanent: true }];
   },
   async headers() {
     return [

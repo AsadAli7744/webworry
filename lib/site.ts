@@ -5,7 +5,7 @@
  */
 export const site = {
   name: "WebWorry",
-  url: "https://webworry.com",
+  url: "https://www.webworry.com",
   email: "hello@webworry.com",
   whatsapp: "12254835392", // digits only, international format
   phone: "+1 225 483 5392",
