@@ -7,10 +7,6 @@ const nextConfig: NextConfig = {
   compress: true,
   reactStrictMode: true,
   images: { formats: ["image/avif", "image/webp"] },
-  async redirects() {
-    // One canonical host: www.webworry.com permanently redirects to webworry.com.
-    return [{ source: "/:path*", has: [{ type: "host", value: "www.webworry.com" }], destination: "https://webworry.com/:path*", permanent: true }];
-  },
   async headers() {
     return [
       {
