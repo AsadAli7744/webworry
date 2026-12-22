@@ -7,9 +7,9 @@ import { site, whatsappLink } from "@/lib/site";
 
 const options = designs.map(({ slug, name, category }) => ({ slug, name, category }));
 
-export default function ContactSection({ title }: { title?: ReactNode }) {
+export default function ContactSection({ title, hideOnMobile = false }: { title?: ReactNode; hideOnMobile?: boolean }) {
   return (
-    <section className="sec contact" id="contact" aria-labelledby="contact-title">
+    <section className={`sec contact${hideOnMobile ? " contact-m-off" : ""}`} id="contact" aria-labelledby="contact-title">
       <div className="contact-glow" aria-hidden="true" />
       <div className="wrap contact-grid">
         <div className="contact-copy" data-reveal>

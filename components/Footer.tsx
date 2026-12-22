@@ -4,6 +4,7 @@ import { Icon } from "./Icon";
 import { services } from "@/lib/services";
 import { posts } from "@/lib/posts";
 import { site, whatsappLink } from "@/lib/site";
+import { FooterAccordion } from "./FooterAccordion";
 
 /** Short footer labels, so nothing wraps or gets cut off. */
 const industryLabels: [string, string][] = [
@@ -36,6 +37,7 @@ export default function Footer() {
   const guides = guideLabels.filter(([slug]) => posts.some((p) => p.slug === slug));
   return (
     <footer className="footer f2">
+      <FooterAccordion />
       {/* Closing call to action */}
       <div className="wrap">
         <div className="f2-cta">
@@ -82,25 +84,30 @@ export default function Footer() {
         </div>
 
         <nav className="f2-col" aria-label="Services">
-          <h3>Services</h3>
+          <details className="f2-acc" open>
+            <summary><h3>Services</h3></summary>
           <ul>
             {services.map((s) => (
               <li key={s.slug}><Link href={`/services/${s.slug}`}>{serviceLabels[s.slug] ?? s.name}</Link></li>
             ))}
           </ul>
+          </details>
         </nav>
 
         <nav className="f2-col" aria-label="Websites by industry">
-          <h3>Who we help</h3>
+          <details className="f2-acc" open>
+            <summary><h3>Who we help</h3></summary>
           <ul>
             {industryLabels.map(([slug, label]) => (
               <li key={slug}><Link href={`/websites-for/${slug}`}>{label}</Link></li>
             ))}
           </ul>
+          </details>
         </nav>
 
         <nav className="f2-col" aria-label="Company">
-          <h3>Company</h3>
+          <details className="f2-acc" open>
+            <summary><h3>Company</h3></summary>
           <ul>
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/100-dollar-website">The $100 website</Link></li>
@@ -112,16 +119,19 @@ export default function Footer() {
             {caseStudies.length > 0 && <li><Link href="/work">Our work</Link></li>}
             <li><Link href="/contact">Contact</Link></li>
           </ul>
+          </details>
         </nav>
 
         <nav className="f2-col" aria-label="Guides">
-          <h3>Popular guides</h3>
+          <details className="f2-acc" open>
+            <summary><h3>Popular guides</h3></summary>
           <ul>
             {guides.map(([slug, label]) => (
               <li key={slug}><Link href={`/blog/${slug}`}>{label}</Link></li>
             ))}
             <li><Link className="f2-more" href="/blog">All guides <Icon name="arrow" size={14} /></Link></li>
           </ul>
+          </details>
         </nav>
       </div>
 

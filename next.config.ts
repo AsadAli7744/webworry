@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   reactStrictMode: true,
+  // Hides the round "N" Next.js dev badge (bottom-left). It only ever shows in `npm run dev`, never on the live site.
+  devIndicators: false,
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     // One canonical host: www.webworry.com permanently redirects to webworry.com.

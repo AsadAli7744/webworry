@@ -1,3 +1,4 @@
+import { ServicesAutoSlide } from "./ServicesAutoSlide";
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "./Icon";
@@ -65,6 +66,7 @@ export function Services({ heading = true }: { heading?: boolean }) {
             </p>
           </div>
         )}
+        <ServicesAutoSlide />
         <div className="bento">
           {services.map((s, i) => {
             const src = photo(`services/${s.slug}`);

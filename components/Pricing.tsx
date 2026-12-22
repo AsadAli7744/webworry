@@ -2,7 +2,7 @@ import { Icon } from "./Icon";
 import { d } from "@/lib/ui";
 import { packages } from "@/lib/content";
 
-export default function Pricing({ id = "pricing", heading = true }: { id?: string; heading?: boolean }) {
+export default function Pricing({ id = "pricing", heading = true, ctaHref = "#contact" }: { id?: string; heading?: boolean; ctaHref?: string }) {
   return (
     <section className="sec pricing" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
@@ -44,7 +44,7 @@ export default function Pricing({ id = "pricing", heading = true }: { id?: strin
               </ul>
               <a
                 className={`btn ${p.featured || p.id === "starter" ? "btn-lime shine" : "btn-ghost"} btn-block`}
-                href="#contact"
+                href={ctaHref}
                 data-plan={p.id}
               >
                 {p.cta} <Icon name="arrow-up-right" size={16} />

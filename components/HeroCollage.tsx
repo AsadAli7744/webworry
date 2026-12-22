@@ -1,6 +1,7 @@
 import Link from "next/link";
+import OrderRequest from "./OrderRequest";
 
-/** Hero showcase: four website previews in two staggered rows, plus an "Explore website designs" pill. */
+/** Hero showcase: four website previews in two staggered rows, plus an "Explore website designs" pill. Same layout on every screen size. */
 const top = [
   { src: "/images/architecture.webp", alt: "Architecture studio website design", href: "/designs/haven-realty", cls: "" },
   { src: "/images/dental.webp", alt: "Dental clinic website design", href: "/designs/carewell", cls: " dental-card" },
@@ -37,9 +38,12 @@ export default function HeroCollage() {
           <Card key={c.src} {...c} />
         ))}
       </div>
-      <Link href="/designs" className="explore-button">
-        Explore website designs ↗
-      </Link>
+      <div className="pc-actions">
+        <Link href="/designs" className="explore-button">
+          Explore website designs ↗
+        </Link>
+        <OrderRequest />
+      </div>
     </div>
   );
 }

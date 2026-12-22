@@ -12,6 +12,10 @@ export default function DesignRing() {
     name: ds.name,
     category: ds.category,
     tagline: ds.tagline,
+    icon: ds.icon,
+    accent: ds.palette.ac,
+    accent2: ds.palette.ac2,
+    chips: ds.features.slice(0, 3),
     desktop: (
       <BrowserFrame>
         <DesignPreview design={ds} />

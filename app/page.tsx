@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import { Services, Process, Industries } from "@/components/Sections";
 import DesignRing from "@/components/DesignRing";
 import PriceBuilder from "@/components/PriceBuilder";
+import Pricing from "@/components/Pricing";
 import PhotoStory from "@/components/PhotoStory";
 import { ProofCheck, TrustSeals } from "@/components/TrustProof";
 import WorkTeaser from "@/components/WorkTeaser";
@@ -50,17 +51,18 @@ export default function Home() {
     <>
       <JsonLd data={homeSchema} />
       <Hero />
+      <DesignRing />
       <TrustSeals />
       <PhotoStory />
-      <DesignRing />
       <Industries />
-      <PriceBuilder />
+      <div className="hide-m"><PriceBuilder /></div>
+      <div className="m-plans"><Pricing ctaHref="/contact" /></div>
       <Services />
       <Process />
       <WorkTeaser />
       <ProofCheck />
       <Faq items={faqs} title="Website design questions, answered." />
-      <ContactSection />
+      <ContactSection hideOnMobile />
     </>
   );
 }
