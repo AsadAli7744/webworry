@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Contact } from "@/components/Contact";
 import { Dock } from "@/components/Dock";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/data/site";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </main>
         <Footer />
         <Dock />
+        <WhatsAppFloat />
       </body>
     </html>
   );

@@ -1,10 +1,9 @@
-import { QuoteLink, WhatsAppLink } from "./links";
+import { QuoteLink } from "./links";
 
-/** WhatsApp and quote buttons that stay at the bottom of the screen on phones. */
+/** Quote button that stays at the bottom of the screen on phones. */
 export function Dock() {
   return (
     <div className="dock">
-      <WhatsAppLink className="btn line">WhatsApp</WhatsAppLink>
       <QuoteLink>Get a quote</QuoteLink>
     </div>
   );

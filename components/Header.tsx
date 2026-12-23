@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { services } from "@/data/services";
 import { mainNav, site } from "@/data/site";
 import { concepts } from "@/data/work";
-import { QuoteLink, WhatsAppLink } from "./links";
+import { QuoteLink } from "./links";
 import { Picture } from "./Picture";
 
 type Panel = "services" | "work" | "phone";
@@ -104,20 +104,22 @@ export function Header() {
                 About
               </Link>
             </li>
-            <li>
-              <WhatsAppLink>WhatsApp</WhatsAppLink>
-            </li>
           </ul>
         </nav>
         <QuoteLink>Get a quote</QuoteLink>
         <button
           type="button"
           className="burg"
+          aria-label={open === "phone" ? "Close menu" : "Open menu"}
           aria-expanded={open === "phone"}
           aria-controls="menu-phone"
           onClick={() => toggle("phone")}
         >
-          {open === "phone" ? "Close" : "Menu"}
+          <span className="bars" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
         </button>
       </div>
 
