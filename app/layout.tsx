@@ -53,8 +53,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={`${display.variable} ${text.variable}`}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
-      <body>
+      {/* Browser extensions often add attributes to <body> before React loads; this stops the harmless dev warning. */}
+      <body suppressHydrationWarning>
         <a className="skip" href="#main">
           Skip to content
         </a>
