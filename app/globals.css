@@ -3090,3 +3090,26 @@ footer .logo img {
     animation: none;
   }
 }
+
+/* Phones: hide the fixed quote bar while the home hero is on screen */
+@media (max-width: 1180px) {
+  .dock {
+    transition:
+      transform 0.3s,
+      opacity 0.3s;
+  }
+  body[data-hero] .dock {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .wa-float {
+    transition:
+      bottom 0.3s,
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  body[data-hero] .wa-float {
+    bottom: 20px;
+  }
+}
