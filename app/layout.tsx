@@ -7,6 +7,7 @@ import { Dock } from "@/components/Dock";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { MetaPixel } from "@/components/MetaPixel";
 import { site } from "@/data/site";
 
 const display = localFont({
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <Dock />
         <WhatsAppFloat />
+        <MetaPixel />
       </body>
     </html>
   );
