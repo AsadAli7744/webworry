@@ -3030,27 +3030,19 @@ footer .logo img {
   transform: rotate(-45deg);
 }
 
-/* Hero: the "$100" price pulses so the eye lands on it */
+/* Hero: the "$100" price is orange and blinks (text only, no background) */
 .hero p .hot {
-  display: inline-block;
-  margin: 0 1px;
-  padding: 0 9px 1px;
-  border-radius: 7px;
   font-weight: 800;
-  color: #fff;
-  background: var(--act);
-  box-shadow: 0 0 0 0 #ff7a4d99;
-  animation: hotPulse 1.8s ease-in-out infinite;
+  color: #ff6b3d;
+  animation: hotBlink 1.4s ease-in-out infinite;
 }
-@keyframes hotPulse {
+@keyframes hotBlink {
   0%,
   100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 #ff7a4d00;
+    opacity: 1;
   }
   50% {
-    transform: scale(1.1);
-    box-shadow: 0 0 0 7px #ff7a4d55;
+    opacity: 0.25;
   }
 }
 @media (prefers-reduced-motion: reduce) {
