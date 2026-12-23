@@ -102,7 +102,14 @@ export function Hero() {
             return (
               <div key={slide.tab} className={`say ${on(index) ?? ""}`}>
                 <Title>{slide.title}</Title>
-                <p>{slide.text}</p>
+                <p>
+                  {slide.text.split("$100").map((part, i, all) => (
+                    <span key={i}>
+                      {part}
+                      {i < all.length - 1 && <b className="hot">$100</b>}
+                    </span>
+                  ))}
+                </p>
                 <div className="acts">
                   <QuoteLink>{slide.action}</QuoteLink>
                   <WhatsAppLink className="btn ghost">WhatsApp us</WhatsAppLink>

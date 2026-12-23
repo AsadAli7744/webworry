@@ -3029,3 +3029,32 @@ footer .logo img {
   top: 7.75px;
   transform: rotate(-45deg);
 }
+
+/* Hero: the "$100" price pulses so the eye lands on it */
+.hero p .hot {
+  display: inline-block;
+  margin: 0 1px;
+  padding: 0 9px 1px;
+  border-radius: 7px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--act);
+  box-shadow: 0 0 0 0 #ff7a4d99;
+  animation: hotPulse 1.8s ease-in-out infinite;
+}
+@keyframes hotPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 #ff7a4d00;
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 7px #ff7a4d55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero p .hot {
+    animation: none;
+  }
+}
