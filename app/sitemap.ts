@@ -5,23 +5,37 @@ import { absoluteUrl } from "@/data/site";
 
 export const dynamic = "force-static";
 
-const pages = [
-  "/",
-  "/services",
-  "/work",
-  "/pricing",
-  "/about",
-  "/contact",
-  "/privacy",
+const updated = new Date("2026-12-23");
+
+const pages: { path: string; priority: number }[] = [
+  { path: "/", priority: 1 },
+  { path: "/services", priority: 0.9 },
+  { path: "/pricing", priority: 0.9 },
+  { path: "/work", priority: 0.8 },
+  { path: "/about", priority: 0.6 },
+  { path: "/contact", priority: 0.7 },
+  { path: "/privacy", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...pages.map((path) => ({ url: absoluteUrl(path) })),
-    ...services.map(({ slug }) => ({ url: absoluteUrl(`/services/${slug}`) })),
+    ...pages.map(({ path, priority }) => ({
+      url: absoluteUrl(path),
+      lastModified: updated,
+      changeFrequency: "monthly" as const,
+      priority,
+    })),
+    ...services.map(({ slug }) => ({
+      url: absoluteUrl(`/services/${slug}`),
+      lastModified: updated,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: absoluteUrl(`/guides/${costGuide.slug}`),
-      lastModified: costGuide.updated,
+      lastModified: new Date(costGuide.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     },
   ];
 }

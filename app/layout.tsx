@@ -25,6 +25,22 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "WebWorry", template: "%s | WebWorry" },
   description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  formatDetection: { telephone: false, email: false, address: false },
   // Lets Google Search Console confirm the site is yours. Set it when you build.
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION },
 };
