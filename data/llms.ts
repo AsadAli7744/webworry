@@ -1,3 +1,4 @@
+import { posts } from "./blog";
 import { homeFaqs, pricingFaqs } from "./faqs";
 import { costGuide } from "./guides";
 import { packages } from "./packages";
@@ -10,6 +11,7 @@ const pages = [
   ["Home", "/", "What WebWorry does and who it is for."],
   ["Services", "/services", "Every kind of website we build, repair and improve."],
   ["Pricing", "/pricing", "Three fixed packages with what each includes."],
+  ["Blog", "/blog", "Guides on website design, prices, SEO, stores and bookings."],
   ["Work", "/work", "Concept websites for different kinds of business."],
   ["About", "/about", "Who is behind WebWorry and how we work."],
   ["Contact", "/contact", "Ask for a quote."],
@@ -43,6 +45,10 @@ export function llmsTxt() {
     "",
     "## Guides",
     `- [${costGuide.title}](${absoluteUrl(`/guides/${costGuide.slug}`)}): ${costGuide.description}`,
+    ...posts.map(
+      (post) =>
+        `- [${post.title}](${absoluteUrl(`/blog/${post.slug}`)}): ${post.description}`,
+    ),
     "",
     "## Contact",
     `- Email: ${site.email}`,

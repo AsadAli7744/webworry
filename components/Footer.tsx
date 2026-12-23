@@ -13,6 +13,7 @@ const company = [
   { href: "/work", label: "Work" },
   { href: "/#process", label: "Process" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/blog", label: "Blog" },
   { href: "/guides/small-business-website-cost", label: "Website cost guide" },
   { href: "/about", label: "About" },
   { href: "/privacy", label: "Privacy" },

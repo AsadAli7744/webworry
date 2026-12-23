@@ -1,3 +1,6 @@
+import type { BlogPost } from "./blogTypes";
+import { posts } from "./blog";
+import type { Faq } from "./faqs";
 import type { Guide } from "./guides";
 import { packages } from "./packages";
 import type { Service } from "./services";
@@ -96,4 +99,55 @@ export const guideData = (guide: Guide) => ({
     "@id": organizationId,
     name: site.name,
   },
+});
+
+/** A blog article, for search engines. */
+export const blogPostData = (post: BlogPost) => ({
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.description,
+  keywords: post.keywords.join(", "),
+  image: absoluteUrl("/og.jpg"),
+  datePublished: post.published,
+  dateModified: post.updated,
+  inLanguage: "en-US",
+  mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+  author: {
+    "@type": "Organization",
+    "@id": organizationId,
+    name: site.name,
+    url: absoluteUrl("/"),
+  },
+  publisher: {
+    "@type": "Organization",
+    "@id": organizationId,
+    name: site.name,
+    logo: { "@type": "ImageObject", url: absoluteUrl("/logo-square.png") },
+  },
+});
+
+/** Questions and answers on a page. */
+export const faqData = (items: Faq[]) => ({
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+});
+
+/** The blog home page and the list of articles on it. */
+export const blogIndexData = () => ({
+  "@type": "Blog",
+  name: `${site.name} blog`,
+  description:
+    "Guides on small business website design, pricing, SEO, online stores and bookings.",
+  url: absoluteUrl("/blog"),
+  publisher: { "@type": "Organization", "@id": organizationId, name: site.name },
+  blogPost: posts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.title,
+    url: absoluteUrl(`/blog/${post.slug}`),
+    datePublished: post.published,
+  })),
 });
