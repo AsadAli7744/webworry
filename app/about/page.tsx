@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { QuoteLink, WhatsAppLink } from "@/components/links";
 import { PageHero } from "@/components/PageHero";
 import { Picture } from "@/components/Picture";
+import { Team } from "@/components/Team";
 import { Trades } from "@/components/Trades";
 import { Why } from "@/components/Why";
 import { pageMetadata } from "@/data/metadata";
@@ -93,6 +94,7 @@ export default function AboutPage() {
           </ul>
         </div>
       </section>
+      <Team />
       <Why />
       <Trades />
     </>

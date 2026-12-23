@@ -6,7 +6,7 @@ const date = "2026-12-23";
 export const audiencePosts: BlogPost[] = [
   {
     slug: "website-for-restaurants-and-cafes",
-    image: "hero-cafe",
+    cover: { kind: "photo", name: "hero-cafe", alt: "A cafe owner taking an order on a tablet while on the phone" },
     title: "Website for a restaurant or cafe: what diners look for",
     seoTitle: "Restaurant and Cafe Website: What Diners Look For",
     description:
@@ -92,7 +92,7 @@ export const audiencePosts: BlogPost[] = [
   },
   {
     slug: "website-for-salons-and-barbers",
-    image: "barber-desk",
+    cover: { kind: "devices", concept: "barber" },
     title: "Website for a salon or barber shop that fills your chairs",
     seoTitle: "Salon and Barber Website That Fills Your Chairs",
     description:
@@ -173,7 +173,7 @@ export const audiencePosts: BlogPost[] = [
   },
   {
     slug: "website-for-clinics-and-dental-practices",
-    image: "clinic-desk",
+    cover: { kind: "devices", concept: "clinic" },
     title: "Website for a clinic or dental practice: build trust before the first visit",
     seoTitle: "Clinic and Dental Practice Website: Build Trust",
     description:
@@ -258,7 +258,7 @@ export const audiencePosts: BlogPost[] = [
   },
   {
     slug: "website-for-law-firms-and-accountants",
-    image: "law-desk",
+    cover: { kind: "devices", concept: "law" },
     title: "Website for a law firm or accountant: clear, credible and easy to contact",
     seoTitle: "Law Firm and Accountant Website: Clear and Credible",
     description:
@@ -339,7 +339,7 @@ export const audiencePosts: BlogPost[] = [
   },
   {
     slug: "website-for-contractors-and-trades",
-    image: "hero-maker",
+    cover: { kind: "photo", name: "hero-maker", alt: "A craftsman holding a laptop in his workshop" },
     title: "Website for contractors and trades: win jobs before the phone rings",
     seoTitle: "Contractor and Trades Website: Win More Enquiries",
     description:
@@ -420,7 +420,7 @@ export const audiencePosts: BlogPost[] = [
   },
   {
     slug: "choosing-a-website-designer-for-us-small-business",
-    image: "contact",
+    cover: { kind: "photo", name: "contact", alt: "A shop owner at her door next to an open sign" },
     title: "Choosing a website designer for your US small business: what to check",
     seoTitle: "Choosing a Website Designer for a US Small Business",
     description:

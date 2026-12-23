@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { type BlogPost, imageAlt, readMinutes } from "@/data/blog";
-import { Picture } from "./Picture";
+import { type BlogPost, readMinutes } from "@/data/blog";
+import { BlogCover } from "./BlogCover";
 
 /** A grid of article cards, each with its cover photo. */
 export function BlogCards({
@@ -17,11 +17,7 @@ export function BlogCards({
         <li key={post.slug}>
           <Link href={`/blog/${post.slug}`}>
             <span className="pic">
-              <Picture
-                name={post.image}
-                alt={imageAlt(post)}
-                sizes="(max-width: 700px) 120px, (max-width: 1180px) 50vw, 400px"
-              />
+              <BlogCover cover={post.cover} />
             </span>
             <span className="body">
               <span className="tag">

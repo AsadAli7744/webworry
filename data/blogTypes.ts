@@ -1,11 +1,11 @@
-import type { ImageName } from "./images";
+import type { Cover } from "../components/BlogCover";
 import type { Faq } from "./faqs";
 
 /** One article. Content lives in blogPosts*.ts; pages are built from it. */
 export type BlogPost = {
   slug: string;
-  /** Cover photo from public/images. */
-  image: ImageName;
+  /** Cover artwork, drawn in SVG by BlogCover. */
+  cover: Cover;
   /** Page heading (h1). */
   title: string;
   /** Title shown in search results, kept short. */

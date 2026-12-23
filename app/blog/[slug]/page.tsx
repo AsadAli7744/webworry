@@ -5,8 +5,8 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteLink, WhatsAppLink } from "@/components/links";
 import { PageHero } from "@/components/PageHero";
-import { Picture } from "@/components/Picture";
-import { imageAlt, postBySlug, posts, readMinutes, sectionId } from "@/data/blog";
+import { BlogCover } from "@/components/BlogCover";
+import { postBySlug, posts, readMinutes, sectionId } from "@/data/blog";
 import { pageMetadata } from "@/data/metadata";
 import { serviceBySlug } from "@/data/services";
 import { site } from "@/data/site";
@@ -58,14 +58,7 @@ export default async function BlogPostPage({ params }: Props) {
         ]}
         title={post.title}
         intro={post.description}
-        photo={
-          <Picture
-            name={post.image}
-            alt={imageAlt(post)}
-            priority
-            sizes="(max-width: 700px) 100vw, 54vw"
-          />
-        }
+        photo={<BlogCover cover={post.cover} hero />}
       />
       <article className="w guidewrap">
         <div className="text guide">

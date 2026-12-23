@@ -6,7 +6,7 @@ const date = "2026-12-23";
 export const servicePosts: BlogPost[] = [
   {
     slug: "small-business-website-pages",
-    image: "about",
+    cover: { kind: "photo", name: "about", alt: "Two people looking at a laptop together at a desk" },
     title: "What pages does a small business website need?",
     seoTitle: "Small Business Website: The Pages You Need",
     description:
@@ -95,7 +95,7 @@ export const servicePosts: BlogPost[] = [
   },
   {
     slug: "online-store-for-small-shops",
-    image: "store-desk",
+    cover: { kind: "devices", concept: "store" },
     title: "How to set up an online store that sells: a checklist for small shops",
     seoTitle: "Online Store for a Small Shop: Setup Checklist",
     description:
@@ -183,7 +183,7 @@ export const servicePosts: BlogPost[] = [
   },
   {
     slug: "startup-website-checklist",
-    image: "startup-desk",
+    cover: { kind: "devices", concept: "startup" },
     title: "Startup website checklist: what to build before you launch",
     seoTitle: "Startup Website Checklist for a First Launch",
     description:
@@ -264,7 +264,7 @@ export const servicePosts: BlogPost[] = [
   },
   {
     slug: "online-booking-for-local-businesses",
-    image: "planning",
+    cover: { kind: "photo", name: "planning", alt: "Hands on a laptop beside printed plans" },
     title: "Online booking for local businesses: a form or a booking system?",
     seoTitle: "Online Booking for Local Businesses: Form or System?",
     description:
@@ -349,7 +349,7 @@ export const servicePosts: BlogPost[] = [
   },
   {
     slug: "restaurant-menu-page-guide",
-    image: "restaurant-desk",
+    cover: { kind: "devices", concept: "restaurant" },
     title: "Restaurant menu on your website: why a real page beats a PDF",
     seoTitle: "Restaurant Menu Page: Why It Beats a PDF",
     description:
@@ -435,7 +435,7 @@ export const servicePosts: BlogPost[] = [
   },
   {
     slug: "seo-for-a-new-business-website",
-    image: "hero-founder",
+    cover: { kind: "photo", name: "hero-founder", alt: "A founder working at a shared table with a laptop" },
     title: "SEO for a new small business website: a setup checklist",
     seoTitle: "SEO for a New Small Business Website: Checklist",
     description:
@@ -516,7 +516,7 @@ export const servicePosts: BlogPost[] = [
   },
   {
     slug: "when-to-redesign-your-website",
-    image: "furniture-desk",
+    cover: { kind: "fan", concepts: ["law", "clinic", "furniture"] },
     title: "Website redesign: 8 signs your small business site needs one",
     seoTitle: "Website Redesign: 8 Signs You Need One",
     description:
@@ -605,7 +605,7 @@ export const servicePosts: BlogPost[] = [
   },
   {
     slug: "website-maintenance-and-updates",
-    image: "maker",
+    cover: { kind: "photo", name: "maker", alt: "A furniture maker using a laptop at her workbench" },
     title: "Website updates and repairs: what to fix, change or rebuild",
     seoTitle: "Website Updates and Repairs: Fix or Rebuild?",
     description:

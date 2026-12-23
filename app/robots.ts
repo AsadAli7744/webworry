@@ -31,6 +31,5 @@ export default function robots(): MetadataRoute.Robots {
       ...crawlers.map((userAgent) => ({ userAgent, allow: "/" })),
     ],
     sitemap: new URL("/sitemap.xml", site.url).href,
-    host: site.url,
   };
 }

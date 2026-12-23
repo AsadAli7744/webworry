@@ -1,13 +1,18 @@
 import type { BlogPost } from "./blogTypes";
 import { audiencePosts } from "./blogPostsAudiences";
+import { moreAudiencePosts, moreServicePosts } from "./blogPostsMore";
 import { servicePosts } from "./blogPostsServices";
 import type { Faq } from "./faqs";
-import type { ImageName } from "./images";
 
 export type { BlogPost } from "./blogTypes";
 
 /** Every article, newest first, services before business types. */
-export const posts: BlogPost[] = [...servicePosts, ...audiencePosts];
+export const posts: BlogPost[] = [
+  ...servicePosts,
+  ...moreServicePosts,
+  ...audiencePosts,
+  ...moreAudiencePosts,
+];
 
 export const postBySlug = (slug: string) => {
   const post = posts.find((item) => item.slug === slug);
@@ -73,22 +78,3 @@ export const blogFaqs: Faq[] = [
       "Yes. Most of our work is for businesses in the US, but we take clients anywhere. We work online and over WhatsApp.",
   },
 ];
-
-const imageAlts: Partial<Record<ImageName, string>> = {
-  about: "Two people looking at a laptop together at a desk",
-  "store-desk": "A concept online store for candles on a desktop screen",
-  "startup-desk": "A concept startup scheduling website on a desktop screen",
-  planning: "Hands typing on a laptop beside printed plans",
-  "restaurant-desk": "A concept restaurant website with a menu on a desktop screen",
-  "hero-founder": "A founder working at a shared table with a laptop",
-  "furniture-desk": "A concept furniture maker website on a desktop screen",
-  maker: "A furniture maker using a laptop at her workbench",
-  "hero-cafe": "A cafe owner taking an order on a tablet while on the phone",
-  "barber-desk": "A concept barber shop website on a desktop screen",
-  "clinic-desk": "A concept family clinic website on a desktop screen",
-  "law-desk": "A concept law firm website on a desktop screen",
-  "hero-maker": "A craftsman holding a laptop in his workshop",
-  contact: "A smiling shop owner holding a tablet by an open sign",
-};
-
-export const imageAlt = (post: BlogPost) => imageAlts[post.image] ?? "";
