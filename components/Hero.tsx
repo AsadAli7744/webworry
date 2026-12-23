@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import type { ImageName } from "@/data/images";
-import { QuoteLink, WhatsAppLink } from "./links";
+import { QuoteLink } from "./links";
 import { Picture } from "./Picture";
 
 type Slide = {
@@ -112,7 +112,6 @@ export function Hero() {
                 </p>
                 <div className="acts">
                   <QuoteLink>{slide.action}</QuoteLink>
-                  <WhatsAppLink className="btn ghost">WhatsApp us</WhatsAppLink>
                 </div>
               </div>
             );
