@@ -58,12 +58,6 @@ export const metadata: Metadata = pageMetadata(
   "Website design services for small businesses and startups: new websites, online stores, booking pages, redesigns, repairs and SEO setup, from $100.",
 );
 
-/** Keeps names like Google capitalised in the middle of a sentence. */
-const lowerFirst = (title: string) =>
-  title.startsWith("Google")
-    ? title
-    : title.charAt(0).toLowerCase() + title.slice(1);
-
 export default function ServicesPage() {
   return (
     <>
@@ -107,18 +101,13 @@ export default function ServicesPage() {
               <ul className={`scards${items.length === 2 ? " two" : ""}`}>
                 {items.map((service) => (
                   <li key={service.slug}>
-                    <Link
-                      className="pic"
-                      href={`/services/${service.slug}`}
-                      tabIndex={-1}
-                      aria-hidden="true"
-                    >
+                    <div className="pic">
                       <Picture
                         name={serviceImages[service.slug].name}
                         alt={serviceImages[service.slug].alt}
                         sizes="(max-width: 700px) 100vw, (max-width: 1180px) 50vw, 400px"
                       />
-                    </Link>
+                    </div>
                     <div className="body">
                       <h3>
                         <Link href={`/services/${service.slug}`}>
@@ -126,20 +115,9 @@ export default function ServicesPage() {
                         </Link>
                       </h3>
                       <p>{service.summary}</p>
-                      <ul className="ticks">
-                        {service.points.slice(0, 3).map((point) => (
-                          <li key={point}>{point}</li>
-                        ))}
-                      </ul>
-                      <p className="good">
-                        <b>Good for</b> {service.goodFor}
-                      </p>
-                      <Link
-                        className="more"
-                        href={`/services/${service.slug}`}
-                      >
-                        More about {lowerFirst(service.title)}
-                      </Link>
+                      <span className="more" aria-hidden="true">
+                        Learn more
+                      </span>
                     </div>
                   </li>
                 ))}
