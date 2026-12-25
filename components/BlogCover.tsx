@@ -55,6 +55,7 @@ export function BlogCover({
               name={`${cover.concept}-phone`}
               alt={`Concept ${kind} website on a phone`}
               priority={hero}
+              sizes={hero ? "200px" : "(max-width: 700px) 40px, 90px"}
             />
           </div>
         </div>
@@ -71,6 +72,7 @@ export function BlogCover({
               name={`${slug}-phone`}
               alt={`Concept ${labelOf(slug)} website on a phone`}
               priority={hero}
+              sizes={hero ? "200px" : "(max-width: 700px) 40px, 110px"}
             />
           </div>
         ))}

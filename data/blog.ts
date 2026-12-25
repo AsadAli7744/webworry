@@ -23,6 +23,15 @@ export const postBySlug = (slug: string) => {
 export const postsIn = (group: BlogPost["group"]) =>
   posts.filter((post) => post.group === group);
 
+/** Up to three articles that support a service page. */
+export const postsForService = (slug: string) =>
+  posts
+    .filter(
+      (post) =>
+        post.service === slug || post.next?.includes(`(/services/${slug})`),
+    )
+    .slice(0, 3);
+
 /** Roughly how long an article takes to read, at 220 words a minute. */
 export const readMinutes = (post: BlogPost) => {
   const words = [

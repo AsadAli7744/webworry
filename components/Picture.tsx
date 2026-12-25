@@ -11,15 +11,19 @@ type Props = Omit<
   priority?: boolean;
 };
 
-/** The addresses for an image, with a smaller version for phones where there is one. */
+/** The addresses for an image, with smaller versions where there are any. */
 export function imageSources(name: ImageName, sizes: string) {
-  const { width, small } = images[name];
+  const image: { width: number; small?: number; tiny?: number } = images[name];
   const src = `/images/${name}.webp`;
-  if (!small) return { src };
+  const smaller = [
+    image.tiny && `/images/${name}-xs.webp ${image.tiny}w`,
+    image.small && `/images/${name}-sm.webp ${image.small}w`,
+  ].filter(Boolean);
+  if (!smaller.length) return { src };
   return {
     src,
     sizes,
-    srcSet: `/images/${name}-sm.webp ${small}w, ${src} ${width}w`,
+    srcSet: [...smaller, `${src} ${image.width}w`].join(", "),
   };
 }
 

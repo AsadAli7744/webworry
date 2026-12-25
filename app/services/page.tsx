@@ -42,6 +42,18 @@ const serviceImages: Record<string, { name: ImageName; alt: string }> = {
     name: "florist-desk",
     alt: "Concept florist website on a computer screen",
   },
+  "restaurant-website-design": {
+    name: "hero-cafe",
+    alt: "A cafe owner taking an order by phone",
+  },
+  "law-firm-website-design": {
+    name: "about",
+    alt: "Two people looking at a laptop together at a desk",
+  },
+  "accountant-website-design": {
+    name: "planning",
+    alt: "Hands on a laptop beside printed plans",
+  },
 };
 
 const groupLeads: Record<string, string> = {
@@ -50,6 +62,8 @@ const groupLeads: Record<string, string> = {
     "Add bookings, menus or search setup to your website.",
   "Improve what you have":
     "Already have a website? We redesign it or fix what is wrong.",
+  "For your type of business":
+    "What we build for one kind of business, and what it includes.",
 };
 
 export const metadata: Metadata = pageMetadata(

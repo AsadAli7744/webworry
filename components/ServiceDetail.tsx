@@ -5,6 +5,7 @@ import { QuoteLink, WhatsAppLink } from "@/components/links";
 import { PageHero } from "@/components/PageHero";
 import { Picture } from "@/components/Picture";
 import { Points } from "@/components/Points";
+import { postsForService } from "@/data/blog";
 import { serviceBySlug } from "@/data/services";
 import { serviceData } from "@/data/structured";
 import { concepts } from "@/data/work";
@@ -15,6 +16,8 @@ export function ServiceDetail({ slug }: { slug: string }) {
   const [main, ...examples] = service.concepts.map((name) =>
     concepts.find((item) => item.slug === name)!,
   );
+
+  const guides = postsForService(slug);
 
   return (
     <>
@@ -111,6 +114,24 @@ export function ServiceDetail({ slug }: { slug: string }) {
           </ul>
         </div>
       </section>
+
+      {guides.length > 0 && (
+        <section className="rel">
+          <div className="w">
+            <h2>Guides worth reading first</h2>
+            <ul>
+              {guides.map((post) => (
+                <li key={post.slug}>
+                  <Link href={`/blog/${post.slug}`}>
+                    <h3>{post.title}</h3>
+                    <p>{post.description}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </>
   );
 }

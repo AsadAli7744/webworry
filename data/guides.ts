@@ -14,5 +14,5 @@ export const costGuide: Guide = {
   description:
     "What a small business website costs in 2026: building it yourself, hiring a designer, and the domain, hosting and upkeep costs people forget.",
   published: "2026-12-23",
-  updated: "2026-12-23",
+  updated: "2026-12-25",
 };

@@ -4,7 +4,9 @@ import type { Faq } from "./faqs";
 import type { Guide } from "./guides";
 import { packages } from "./packages";
 import type { Service } from "./services";
+import { shareImage } from "./metadata";
 import { absoluteUrl, site } from "./site";
+import { team } from "./team";
 
 const areaServed = [{ "@type": "Country", name: "United States" }, "Worldwide"];
 const organizationId = absoluteUrl("/#organization");
@@ -38,6 +40,26 @@ export const homeData = {
       publisher: { "@id": organizationId },
     },
   ],
+};
+
+/** On the About page: the company and the people in it. */
+export const aboutData = {
+  "@type": "AboutPage",
+  url: absoluteUrl("/about"),
+  mainEntity: {
+    "@type": "Organization",
+    "@id": organizationId,
+    name: site.name,
+    url: absoluteUrl("/"),
+    logo: absoluteUrl("/logo-square.png"),
+    sameAs: Object.values(site.social),
+    employee: team.map((person) => ({
+      "@type": "Person",
+      name: person.name,
+      jobTitle: person.role,
+      worksFor: { "@id": organizationId },
+    })),
+  },
 };
 
 export const breadcrumbData = (items: { href: string; label: string }[]) => ({
@@ -84,7 +106,7 @@ export const guideData = (guide: Guide) => ({
   "@type": "Article",
   headline: guide.title,
   description: guide.description,
-  image: absoluteUrl("/og.jpg"),
+  image: absoluteUrl(shareImage(guide.slug)),
   datePublished: guide.published,
   dateModified: guide.updated,
   mainEntityOfPage: absoluteUrl(`/guides/${guide.slug}`),
@@ -107,7 +129,7 @@ export const blogPostData = (post: BlogPost) => ({
   headline: post.title,
   description: post.description,
   keywords: post.keywords.join(", "),
-  image: absoluteUrl("/og.jpg"),
+  image: absoluteUrl(shareImage(post.slug)),
   datePublished: post.published,
   dateModified: post.updated,
   inLanguage: "en-US",
@@ -143,7 +165,11 @@ export const blogIndexData = () => ({
   description:
     "Guides on small business website design, pricing, SEO, online stores and bookings.",
   url: absoluteUrl("/blog"),
-  publisher: { "@type": "Organization", "@id": organizationId, name: site.name },
+  publisher: {
+    "@type": "Organization",
+    "@id": organizationId,
+    name: site.name,
+  },
   blogPost: posts.map((post) => ({
     "@type": "BlogPosting",
     headline: post.title,

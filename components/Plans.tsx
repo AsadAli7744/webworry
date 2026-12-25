@@ -1,4 +1,4 @@
-import { packages } from "@/data/packages";
+import { packages, packageTerms } from "@/data/packages";
 import { Points } from "./Points";
 import { QuoteLink } from "./links";
 
@@ -12,21 +12,23 @@ export function Plans({ heading = true }: { heading?: boolean }) {
             <div>
               <h2>Website design packages with clear prices</h2>
               <p className="lead">
-                Choose by the number of pages you need. Domain and hosting are
-                separate costs that you pay directly.
+                Choose by the number of pages and the features you need.
               </p>
             </div>
           </div>
         )}
         <div className="plans">
           {packages.map((plan) => {
-            const middle = plan.name === "Business";
+            const middle = plan.popular;
             return (
               <div key={plan.name} className={middle ? "plan mid" : "plan"}>
+                {plan.popular && <span className="popular">Most popular</span>}
                 {heading ? <h3>{plan.name}</h3> : <h2>{plan.name}</h2>}
                 <p>{plan.summary}</p>
                 <div className="amt">{plan.price}</div>
-                <div className="pg">{plan.pages}</div>
+                <div className="pg">
+                  {plan.pages}, ready in {plan.delivery}
+                </div>
                 <Points items={plan.includes} />
                 <QuoteLink
                   className={middle ? "btn" : "btn line"}
@@ -38,6 +40,7 @@ export function Plans({ heading = true }: { heading?: boolean }) {
             );
           })}
         </div>
+        <p className="note">{packageTerms}</p>
         <div className="big">
           <div>
             <h3>Need more than 25 pages, or something custom?</h3>

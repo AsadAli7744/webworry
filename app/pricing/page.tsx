@@ -4,15 +4,17 @@ import { FaqSection } from "@/components/FaqSection";
 import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { Plans } from "@/components/Plans";
+import { WhatsAppLink } from "@/components/links";
 import { pricingFaqs } from "@/data/faqs";
 import { pageMetadata } from "@/data/metadata";
 import { packagesData } from "@/data/structured";
 import { comparison, packages } from "@/data/packages";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = pageMetadata(
   "/pricing",
   "Website Design Packages and Prices",
-  "Website design packages at $100, $249 and $499, priced by the number of pages. See what each includes and what you pay for separately.",
+  "Website design packages at $100, $249 and $499, ready in 3, 5 or 8 days. Compare pages, features, revisions and support, and see what you pay for separately.",
 );
 
 export default function PricingPage() {
@@ -66,6 +68,17 @@ export default function PricingPage() {
               ))}
             </tbody>
           </table>
+          <p className="note">
+            Need 6 to 9 pages, or 13 to 25? Tell us which pages you have in
+            mind. We’ll suggest the closest package and confirm the price before
+            anything starts.
+          </p>
+          <WhatsAppLink className="btn order">
+            <span>
+              Order now on WhatsApp:{" "}
+              <span className="nobr">{site.whatsapp.display}</span>
+            </span>
+          </WhatsAppLink>
         </div>
       </section>
 
@@ -95,6 +108,10 @@ export default function PricingPage() {
         Comparing options? Read our guide to{" "}
         <Link href="/guides/small-business-website-cost">
           what a small business website costs
+        </Link>
+        , or see{" "}
+        <Link href="/compare">
+          how we compare with Wix, Squarespace and WordPress
         </Link>
         .
       </p>

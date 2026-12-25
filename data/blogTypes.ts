@@ -17,6 +17,8 @@ export type BlogPost = {
   group: "service" | "audience";
   /** Service page this article supports. */
   service?: string;
+  /** Closing sentence with links, written as [text](/path). */
+  next?: string;
   published: string;
   updated: string;
   intro: string;

@@ -5,94 +5,6 @@ const date = "2026-12-23";
 /** Further articles by service. */
 export const moreServicePosts: BlogPost[] = [
   {
-    slug: "how-much-does-a-small-business-website-cost",
-    cover: { kind: "fan", concepts: ["restaurant", "florist", "store"] },
-    title: "How much does a small business website cost?",
-    seoTitle: "How Much Does a Small Business Website Cost?",
-    description:
-      "What a small business website costs, what changes the price, which costs sit outside the package and how to compare quotes fairly.",
-    keyword: "how much does a small business website cost",
-    keywords: [
-      "how much does a small business website cost",
-      "small business website cost",
-      "website design pricing",
-      "affordable website design",
-    ],
-    group: "service",
-    service: "small-business-websites",
-    published: date,
-    updated: date,
-    intro:
-      "Quotes for the same website can differ by thousands of dollars, which makes the question hard to answer. The price mostly depends on how many pages you need and how much of the work is custom. Here is how to read a quote and what to expect to pay.",
-    sections: [
-      {
-        title: "Price follows the number of pages",
-        paragraphs: [
-          "The biggest driver of cost is how many pages the website has, because each page is designed, written into the layout and checked on phones and computers.",
-          "Our packages show how that works in practice: $100 for 3 to 5 pages, $249 for 10 to 12 pages and $499 for up to 25 pages. Larger projects get a custom quote.",
-        ],
-      },
-      {
-        title: "What sits outside the package price",
-        paragraphs: [
-          "Two costs are normally separate from the design itself: your domain name (your web address) and your hosting (where the website lives online). You pay these directly to the companies that provide them, on top of the package price.",
-          "Ask every designer whether domain and hosting are included, and who owns them. You want both registered in your name.",
-        ],
-      },
-      {
-        title: "What makes a project cost more",
-        paragraphs: [
-          "Prices rise when a project needs more than a standard set of pages. The usual reasons are listed below.",
-        ],
-        list: [
-          "More than 25 pages, or a large online store with many products.",
-          "Special features, such as a booking system or custom forms.",
-          "Content that does not exist yet and has to be planned from scratch.",
-          "Changes to an existing website rather than a new build, which are quoted separately.",
-        ],
-      },
-      {
-        title: "How to compare quotes fairly",
-        paragraphs: [
-          "Put the quotes side by side and check the same things in each: the number of pages, whether it works on phones, who owns the domain, what happens when you want a change later and whether the price is agreed before work starts.",
-          "A cheap quote with a long list of extras can cost more than a clear one. Ask for the full figure in writing.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: "What is the cheapest way to get a professional website?",
-        answer:
-          "Start with only the pages you need. A 3 to 5 page website covers home, about, services and contact, which is enough for many small businesses, and our Starter package for that is $100.",
-      },
-      {
-        question: "Are domain and hosting included in the price?",
-        answer:
-          "No. Domain and hosting are separate costs that you pay directly, on top of the package price. We tell you what you need before you buy anything.",
-      },
-      {
-        question: "Will I be asked to pay more once work has started?",
-        answer:
-          "The price is agreed before work starts. If you later ask for something outside what was agreed, we tell you the cost before we do it.",
-      },
-      {
-        question: "What if I need something between two packages?",
-        answer:
-          "Tell us which pages you have in mind. We suggest the package that fits and confirm the price before anything starts.",
-      },
-      {
-        question: "How much does it cost to change an existing website?",
-        answer:
-          "It depends on the change, so it is quoted separately. Send us the link and a short note on what you would like done.",
-      },
-    ],
-    related: [
-      "small-business-website-pages",
-      "domain-and-hosting-explained",
-      "choosing-a-website-designer-for-us-small-business",
-    ],
-  },
-  {
     slug: "domain-and-hosting-explained",
     cover: { kind: "fan", concepts: ["store", "startup", "furniture"] },
     title: "Domain and hosting explained for small business owners",
@@ -109,7 +21,7 @@ export const moreServicePosts: BlogPost[] = [
     group: "service",
     service: "small-business-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Every website needs two things besides the design itself: a domain and hosting. They are easy to confuse and easy to get wrong, usually by letting someone else register them. This guide explains both in plain words.",
     sections: [
@@ -146,6 +58,7 @@ export const moreServicePosts: BlogPost[] = [
         ],
       },
     ],
+    next: "When we build a [small business website](/services/small-business-websites), we connect the domain and hosting for you. Our [website cost guide](/guides/small-business-website-cost) shows what each one usually costs.",
     faqs: [
       {
         question: "Do I need to buy a domain before I contact a designer?",
@@ -174,7 +87,7 @@ export const moreServicePosts: BlogPost[] = [
       },
     ],
     related: [
-      "how-much-does-a-small-business-website-cost",
+      "what-to-prepare-before-your-website-is-built",
       "startup-website-checklist",
       "website-maintenance-and-updates",
     ],
@@ -183,7 +96,7 @@ export const moreServicePosts: BlogPost[] = [
     slug: "mobile-friendly-website-checklist",
     cover: { kind: "fan", concepts: ["barber", "restaurant", "law"] },
     title: "Mobile-friendly website checklist: 10 things to check on your phone",
-    seoTitle: "Mobile-Friendly Website Checklist for Small Business",
+    seoTitle: "Mobile-Friendly Website Checklist: 10 Checks",
     description:
       "A ten-point checklist to test whether your business website works well on a phone, from tap targets and text size to forms and click-to-call.",
     keyword: "mobile friendly website checklist",
@@ -196,7 +109,7 @@ export const moreServicePosts: BlogPost[] = [
     group: "service",
     service: "seo-friendly-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Many of your customers will only ever see your website on a phone. If it is hard to read or hard to use there, they leave. You can test yours in ten minutes with nothing but your own phone.",
     sections: [
@@ -236,6 +149,7 @@ export const moreServicePosts: BlogPost[] = [
         ],
       },
     ],
+    next: "If your site fails a few of these, a [website repair](/services/website-repairs-and-updates) may be enough. If it fails most of them, look at a [redesign](/services/website-redesign).",
     faqs: [
       {
         question: "How do I know if my website is mobile-friendly?",
@@ -286,7 +200,7 @@ export const moreServicePosts: BlogPost[] = [
     group: "service",
     service: "small-business-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Most delays on a website project come from waiting for content, not from the design. A little preparation makes the whole thing smoother. Here is what to gather before you start.",
     sections: [
@@ -323,6 +237,7 @@ export const moreServicePosts: BlogPost[] = [
         ],
       },
     ],
+    next: "Once you have most of this, see what we include in a [small business website](/services/small-business-websites).",
     faqs: [
       {
         question: "What do you need from me to start?",
@@ -352,7 +267,7 @@ export const moreServicePosts: BlogPost[] = [
     ],
     related: [
       "small-business-website-pages",
-      "how-much-does-a-small-business-website-cost",
+      "domain-and-hosting-explained",
       "startup-website-checklist",
     ],
   },
@@ -377,7 +292,7 @@ export const moreAudiencePosts: BlogPost[] = [
     group: "audience",
     service: "ecommerce-website-design",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "People rarely shop for flowers or gifts without a reason in mind. They are looking for a birthday, an apology or a wedding. A website that is organized around occasions, and tells them how and when it will arrive, makes the decision easy.",
     sections: [
@@ -411,6 +326,7 @@ export const moreAudiencePosts: BlogPost[] = [
         ],
       },
     ],
+    next: "To take orders on your own site, see our [online stores](/services/ecommerce-website-design). For a price list without a cart, see [menus and catalogs](/services/menu-and-catalog-websites).",
     faqs: [
       {
         question: "Does a florist need an online store?",
@@ -430,7 +346,7 @@ export const moreAudiencePosts: BlogPost[] = [
       {
         question: "Can you build an online store for a small shop?",
         answer:
-          "Yes. Our Advanced package covers stores and larger ranges, with up to 25 pages. Larger projects get a custom quote.",
+          "Yes. Our Premium package covers stores and larger ranges, with up to 25 pages. Larger projects get a custom quote.",
       },
       {
         question: "How much does a florist website cost?",
@@ -461,7 +377,7 @@ export const moreAudiencePosts: BlogPost[] = [
     group: "audience",
     service: "booking-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Someone choosing a gym wants to know three things: what you offer, what it costs and whether they will feel comfortable walking in. A good website answers all three and gives them a low-pressure way to book a first visit.",
     sections: [
@@ -495,6 +411,7 @@ export const moreAudiencePosts: BlogPost[] = [
         ],
       },
     ],
+    next: "See how our [booking websites](/services/booking-websites) take first-visit and class requests.",
     faqs: [
       {
         question: "What pages does a gym website need?",
@@ -519,7 +436,7 @@ export const moreAudiencePosts: BlogPost[] = [
       {
         question: "How much does a gym website cost?",
         answer:
-          "Packages start at $100 for 3 to 5 pages. A studio with classes, trainers and prices often fits our $249 Business package for 10 to 12 pages.",
+          "Packages start at $100 for 3 to 5 pages. A studio with classes, trainers and prices often fits our $249 Standard package for 10 to 12 pages.",
       },
     ],
     related: [
@@ -534,7 +451,7 @@ export const moreAudiencePosts: BlogPost[] = [
     title: "Website for photographers and creatives: let the work do the talking",
     seoTitle: "Photographer and Creative Portfolio Website Guide",
     description:
-      "What a photographer or creative portfolio website needs: a focused gallery, a short about page, clear services and an easy way to enquire.",
+      "What a photographer or creative portfolio website needs: a focused gallery, a short about page, clear services and an easy way to get in touch.",
     keyword: "photographer website design",
     keywords: [
       "photographer website design",
@@ -545,7 +462,7 @@ export const moreAudiencePosts: BlogPost[] = [
     group: "audience",
     service: "small-business-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "A creative website has one job: to make a stranger want to hire you after looking at your work. That means a tight portfolio, a clear idea of what you offer and an easy way to get in touch.",
     sections: [
@@ -568,9 +485,9 @@ export const moreAudiencePosts: BlogPost[] = [
         ],
       },
       {
-        title: "Make enquiring effortless",
+        title: "Make it easy to ask",
         paragraphs: [
-          "Put a short enquiry form and a message link on every page. Ask for the date, the type of project and how to reach them, and nothing else.",
+          "Put a short request form and a message link on every page. Ask for the date, the type of project and how to reach them, and nothing else.",
         ],
         list: [
           "A clear contact link in the header.",
@@ -579,6 +496,7 @@ export const moreAudiencePosts: BlogPost[] = [
         ],
       },
     ],
+    next: "See what goes into our [small business websites](/services/small-business-websites), including gallery pages.",
     faqs: [
       {
         question: "How many photos should a portfolio have?",

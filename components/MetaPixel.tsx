@@ -1,24 +1,93 @@
-import Script from "next/script";
+"use client";
 
-const PIXEL_ID = "2252209129010534";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import {
+  CHOICE_EVENT,
+  readChoice,
+  REOPEN_EVENT,
+  saveChoice,
+  startPixel,
+  track,
+} from "./pixel";
 
-/** Meta (Facebook) Pixel. Loads after the page is interactive so it never blocks rendering. */
+/** Meta (Facebook) Pixel. Asks before any tracking starts, then measures page views and contacts. */
 export function MetaPixel() {
+  const pathname = usePathname();
+  const [asking, setAsking] = useState(false);
+  const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    const update = () => {
+      const choice = readChoice();
+      setAsking(!choice);
+      setAllowed(choice === "yes");
+    };
+    const reopen = () => setAsking(true);
+    update();
+    window.addEventListener(CHOICE_EVENT, update);
+    window.addEventListener(REOPEN_EVENT, reopen);
+    return () => {
+      window.removeEventListener(CHOICE_EVENT, update);
+      window.removeEventListener(REOPEN_EVENT, reopen);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!allowed) return;
+    startPixel();
+    track("PageView");
+  }, [allowed, pathname]);
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.("a");
+      if (link && /^(https:\/\/wa\.me\/|mailto:)/.test(link.href)) {
+        track("Contact");
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  if (!asking) return null;
   return (
-    <>
-      <Script id="meta-pixel" strategy="afterInteractive">
-        {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');fbq('track','PageView');`}
-      </Script>
-      <noscript>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          height="1"
-          width="1"
-          style={{ display: "none" }}
-          alt=""
-          src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`}
-        />
-      </noscript>
-    </>
+    <section className="ask-cookies" aria-label="Cookie choice">
+      <p>
+        May we use the Meta Pixel to see which ads bring people here? It sets
+        cookies. The website works the same either way.{" "}
+        <Link href="/privacy">Privacy</Link>
+      </p>
+      <div>
+        <button
+          type="button"
+          className="btn line"
+          onClick={() => saveChoice("no")}
+        >
+          No, thanks
+        </button>
+        <button
+          type="button"
+          className="btn line"
+          onClick={() => saveChoice("yes")}
+        >
+          Allow
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/** Lets a visitor change their mind. Used on the privacy page. */
+export function CookieChoiceButton() {
+  return (
+    <button
+      type="button"
+      className="btn line"
+      onClick={() => window.dispatchEvent(new Event(REOPEN_EVENT))}
+    >
+      Change your cookie choice
+    </button>
   );
 }

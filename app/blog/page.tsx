@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BlogCards } from "@/components/BlogCards";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
@@ -41,6 +42,13 @@ export default function BlogPage() {
             what it costs.
           </p>
           <BlogCards items={postsIn("service")} wide />
+          <p className="costlink">
+            Wondering about price? Read{" "}
+            <Link href="/guides/small-business-website-cost">
+              how much a small business website costs
+            </Link>
+            .
+          </p>
         </div>
       </section>
       <section className="blogwrap alt">

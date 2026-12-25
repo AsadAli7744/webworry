@@ -27,10 +27,10 @@ export default function HomePage() {
       <Hero />
       <Trades />
       <WorkTabs />
+      <Plans />
       <ServiceList />
       <Why />
       <Process />
-      <Plans />
       <FaqSection title="Questions people ask first" items={homeFaqs} />
     </>
   );

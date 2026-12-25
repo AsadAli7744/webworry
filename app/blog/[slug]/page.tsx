@@ -11,6 +11,7 @@ import { pageMetadata } from "@/data/metadata";
 import { serviceBySlug } from "@/data/services";
 import { site } from "@/data/site";
 import { blogPostData, faqData } from "@/data/structured";
+import { teamByline } from "@/data/team";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,7 +21,12 @@ export const generateStaticParams = () => posts.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = postBySlug((await params).slug);
-  const base = pageMetadata(`/blog/${post.slug}`, post.seoTitle, post.description);
+  const base = pageMetadata(
+    `/blog/${post.slug}`,
+    post.seoTitle,
+    post.description,
+    post.slug,
+  );
   return {
     ...base,
     keywords: post.keywords,
@@ -40,6 +46,20 @@ const formatDate = (value: string) =>
     dateStyle: "long",
     timeZone: "UTC",
   });
+
+/** Text with links written as [text](/path). */
+function Linked({ text }: { text: string }) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {
+    const link = part.match(/^\[(.+)\]\((.+)\)$/);
+    return link ? (
+      <Link key={part} href={link[2]}>
+        {link[1]}
+      </Link>
+    ) : (
+      part
+    );
+  });
+}
 
 export default async function BlogPostPage({ params }: Props) {
   const post = postBySlug((await params).slug);
@@ -64,7 +84,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="text guide">
           <p>
             <small>
-              By {site.name}. Updated{" "}
+              By <Link href="/about">{teamByline}</Link>. Updated{" "}
               <time dateTime={post.updated}>{formatDate(post.updated)}</time>.{" "}
               {readMinutes(post)} min read.
             </small>
@@ -85,6 +105,11 @@ export default async function BlogPostPage({ params }: Props) {
               )}
             </section>
           ))}
+          {post.next && (
+            <p>
+              <Linked text={post.next} />
+            </p>
+          )}
           <p>
             <small>
               Prices on this page are our own package prices. Your quote is

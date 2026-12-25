@@ -23,25 +23,42 @@ npm run format
 | Services                                   | `data/services.ts`   |
 | Cost guide                                 | `app/guides/`        |
 | Search engine business data                | `data/structured.ts` |
+| Pages for one type of business             | `data/trades.ts`     |
+| Blog articles                              | `data/blogPosts*.ts` |
+| Founders                                   | `data/team.ts`       |
+| Old addresses and redirects                | `redirects.mjs`      |
 | Concept designs                            | `data/work.ts`       |
 | Questions and answers                      | `data/faqs.ts`       |
 | Image list (update when adding an image)   | `data/images.ts`     |
 
 Section layouts are in `components/`, pages in `app/`, and styles in `app/globals.css`.
 
-## Before launch
+## Put it live on Railway
 
-- Set `NEXT_PUBLIC_SITE_URL` when building if the domain isn't `https://webworry.com`. It is used for
-  search and sharing addresses.
-- Turn on compression (gzip or Brotli) at the host. Most hosts do this already, and phone speed depends on it.
-- Send `www.webworry.com` and `http://` addresses to `https://webworry.com`, so search engines see one site.
-- If an older website is live on the domain, redirect its page addresses to the closest new page.
+`railway.json` builds the site and starts `server.mjs`. The server is needed for redirects, real
+page-not-found answers, the quote form and the admin page, so don't deploy `out/` as a static website.
+
+| Variable             | Needed for                                                                     |
+| -------------------- | ------------------------------------------------------------------------------ |
+| `DATABASE_URL`       | Saving quote requests. In Railway, use `${{Postgres.DATABASE_URL}}`            |
+| `ADMIN_USERNAME`     | Signing in at `/admin/`                                                        |
+| `ADMIN_PASSWORD`     | Signing in at `/admin/`. At least 12 characters, and not used anywhere else    |
+| `RESEND_API_KEY`     | Emailing quote requests too. Optional once the database is connected           |
+| `CONTACT_TO_EMAIL`   | Where emails go. Default: `hello@webworry.com`                                 |
+| `CONTACT_FROM_EMAIL` | Sender, for example `WebWorry <noreply@webworry.com>`, once verified in Resend |
+
+Set them on the website's service, not on the database. `Postgres` is the name of the database service.
+
+The main address is `https://www.webworry.com`. `webworry.com` must also reach this server, which then
+sends every page to its www address. GoDaddy's forwarding only handles the home page.
+
+Old page addresses are listed in `redirects.mjs`. `npm test` checks them, after `npm run build`.
 
 ## After launch
 
-- Add the site to Google Search Console. To verify with a tag, build with
+- Add the domain to Google Search Console. To verify with a tag, build with
   `NEXT_PUBLIC_GOOGLE_VERIFICATION` set to the code Google gives you.
-- Submit `https://webworry.com/sitemap.xml` there and in Bing Webmaster Tools.
+- Submit `https://www.webworry.com/sitemap.xml` there and in Bing Webmaster Tools.
 
 ## Search
 
@@ -51,8 +68,31 @@ Update `updated` in `data/guides.ts` when the cost guide's figures are checked a
 
 ## How the quote form works
 
-The form writes a message from the visitor's answers and opens it in WhatsApp, or in their email app.
-Nothing is stored by the website, so there is no server or database to look after.
+The form posts to `/api/quote` in `server.mjs`, which saves the answers in the database and emails them
+through Resend. Either one is enough. If neither works or is set up, the visitor gets a ready-made message
+to send from WhatsApp or email.
+
+## Admin page
+
+`/admin/` lists every saved request, newest first, with buttons to reply and to delete. It isn't linked
+anywhere and search engines are told to ignore it. Requests are kept in the table `website_quote_requests`
+(PostgreSQL), which is created by itself. Everyone is signed out after 12 hours and at every deploy.
+
+`npm run dev` shows only the public pages: it has no quote form delivery and no admin page. To try those on
+your computer, put the variables in a file called `.env` (Git ignores it), using the database's public
+address, then run `npm run build` and `npm start` and open http://localhost:3100/admin/. Requests you see and
+delete there are the real ones.
+
+## Tracking
+
+The Meta Pixel loads only after a visitor chooses "Allow" (`components/MetaPixel.tsx`). It records page
+views, sent quotes (`Lead`) and WhatsApp or email clicks (`Contact`). Update the privacy page if you add
+any other tracker.
+
+## Share pictures
+
+`public/og/` has a 1200 by 630 picture for each article and service page, named after its address. A page
+without one uses `public/og.jpg`.
 
 ## Images
 

@@ -3387,59 +3387,101 @@ footer .logo img {
 .pcov .pf2 {
   left: 62%;
 }
+/* people */
 .team {
-  padding: 88px 0;
+  padding: 104px 0;
+  overflow: hidden;
   background: var(--panel);
 }
-.team h2 {
-  margin-bottom: 10px;
+.team .w {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 72px;
+  align-items: center;
 }
-.team .lead {
-  max-width: 560px;
-  margin-bottom: 40px;
-  color: var(--mute);
-  font-size: 18px;
+.team figure {
+  position: relative;
+  padding: 0 0 22px 22px;
+}
+/* The navy block behind the photo, with an orange corner. */
+.team figure::before {
+  content: "";
+  position: absolute;
+  inset: 22px 22px 0 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #27409b, var(--navy) 60%);
+}
+.team figure::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  height: 6px;
+  margin-left: 20px;
+  border-radius: 6px;
+  background: var(--act);
+}
+.team .frame {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px #101c3f40;
+}
+.team .frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.team .frame::after {
+  content: "";
+  position: absolute;
+  inset: 62% 0 0;
+  background: linear-gradient(transparent, #0a122bcc);
+}
+.team figcaption {
+  position: absolute;
+  inset: auto 0 22px;
+  z-index: 1;
+}
+.team figcaption span {
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  padding: 8px 18px;
+  border: 1px solid #ffffff59;
+  border-radius: 99px;
+  background: #101c3f99;
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font:
+    600 17px var(--font-display),
+    sans-serif;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.team figcaption span + span {
+  left: 76%;
 }
 .team ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  max-width: 860px;
+  gap: 28px;
+  margin-top: 36px;
 }
 .team li {
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid #e6e8ed;
-  border-radius: 10px;
+  padding-left: 22px;
+  border-left: 3px solid var(--act);
 }
-.team .avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 4 / 4.4;
-  background: linear-gradient(145deg, var(--navy), #2a45a0);
-  color: #fff;
-  font-family: var(--font-display), sans-serif;
-  font-size: 72px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-}
-.team .avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-.team .info {
-  padding: 22px 26px 28px;
+.team .lead {
+  margin-top: 14px;
 }
 .team h3 {
-  margin-bottom: 4px;
-  font-size: 24px;
+  font-size: 25px;
 }
 .team .role {
-  margin-bottom: 12px;
-  color: var(--act);
+  margin: 4px 0 8px;
+  color: var(--act2);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -3447,18 +3489,30 @@ footer .logo img {
 }
 .team .line {
   color: var(--mute);
-  font-size: 17px;
-  line-height: 1.5;
+}
+
+@media (max-width: 940px) {
+  .team .w {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
 }
 @media (max-width: 700px) {
   .team {
     padding: 56px 0;
   }
-  .team ul {
-    grid-template-columns: 1fr;
+  .team figure {
+    padding: 0 0 12px 12px;
   }
-  .team .avatar {
-    aspect-ratio: 4 / 3.4;
+  .team figure::before {
+    inset: 12px 12px 0 0;
+  }
+  .team figcaption {
+    bottom: 14px;
+  }
+  .team figcaption span {
+    padding: 5px 13px;
+    font-size: 15px;
   }
 }
 .glead {
@@ -3555,4 +3609,102 @@ footer .logo img {
   .scards .body {
     padding: 20px 20px 22px;
   }
+}
+
+/* cookie choice */
+.ask-cookies {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 41;
+  width: min(440px, calc(100vw - 40px));
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: 0 10px 40px #101c3f33;
+  font-size: 15px;
+}
+.ask-cookies a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ask-cookies div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ask-cookies .btn {
+  min-height: 44px;
+  padding: 0 12px;
+}
+@media (max-width: 1180px) {
+  .ask-cookies {
+    bottom: 84px;
+  }
+}
+@media (max-width: 700px) {
+  .ask-cookies {
+    left: 12px;
+    width: calc(100vw - 24px);
+    padding: 14px;
+  }
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+
+/* packages */
+.plan.mid {
+  position: relative;
+}
+.plan .popular {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--act);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.btn.order {
+  margin-top: 24px;
+}
+.btn.order .nobr {
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .plan .popular {
+    top: 8px;
+    right: 8px;
+    padding: 1px 9px;
+    font-size: 12px;
+  }
+}
+
+/* comparison page */
+.vs .scroll {
+  overflow-x: auto;
+}
+.vs table {
+  min-width: 760px;
+}
+.vs th:first-child {
+  width: 19% !important;
+}
+.vs td {
+  width: 27%;
+  vertical-align: top;
+}
+
+.costlink {
+  margin-top: 28px;
+}
+.costlink a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

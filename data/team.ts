@@ -1,9 +1,8 @@
-/** The people shown on the About page. Add a photo by setting `photo` to a file in public/images/team. */
+/** The people shown on the About page, in the order they sit in public/images/founders.webp, left to right. */
 export type Person = {
   name: string;
   role: string;
   line: string;
-  photo?: { src: string; width: number; height: number };
 };
 
 export const team: Person[] = [
@@ -18,3 +17,8 @@ export const team: Person[] = [
     line: "Builds each website to load fast, work on every phone and be easy to find.",
   },
 ];
+
+/** Shown on articles. */
+export const teamByline = `WebWorry, the team of ${team
+  .map((person) => person.name)
+  .join(" and ")}`;

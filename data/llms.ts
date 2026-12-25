@@ -1,8 +1,8 @@
 import { posts } from "./blog";
 import { homeFaqs, pricingFaqs } from "./faqs";
 import { costGuide } from "./guides";
-import { packages } from "./packages";
-import { services } from "./services";
+import { packages, packageTerms } from "./packages";
+import { allServices } from "./services";
 import { absoluteUrl, site } from "./site";
 
 const summary = `${site.description} Based online and working across the US and worldwide, by email and WhatsApp.`;
@@ -11,6 +11,7 @@ const pages = [
   ["Home", "/", "What WebWorry does and who it is for."],
   ["Services", "/services", "Every kind of website we build, repair and improve."],
   ["Pricing", "/pricing", "Three fixed packages with what each includes."],
+  ["Compare", "/compare", "WebWorry compared with Wix, Squarespace and WordPress."],
   ["Blog", "/blog", "Guides on website design, prices, SEO, stores and bookings."],
   ["Work", "/work", "Concept websites for different kinds of business."],
   ["About", "/about", "Who is behind WebWorry and how we work."],
@@ -34,11 +35,11 @@ export function llmsTxt() {
     "## Packages",
     ...packages.map(
       (item) =>
-        `- ${item.name}, ${item.price}: ${item.pages}. ${item.summary} (${absoluteUrl("/pricing")})`,
+        `- ${item.name}, ${item.price}: ${item.pages}, ready in ${item.delivery}. ${item.summary} (${absoluteUrl("/pricing")})`,
     ),
     "",
     "## Services",
-    ...services.map(
+    ...allServices.map(
       (item) =>
         `- [${item.title}](${absoluteUrl(`/services/${item.slug}`)}): ${item.seo.description}`,
     ),
@@ -73,14 +74,16 @@ export function llmsFullTxt() {
     "## Packages and prices (USD)",
     ...packages.flatMap((item) => [
       `### ${item.name}: ${item.price}`,
-      `${item.pages}. ${item.summary}`,
+      `${item.pages}, ready in ${item.delivery}. ${item.summary}`,
       ...item.includes.map((line) => `- ${line}`),
       "",
     ]),
+    packageTerms,
+    "",
     `More detail: ${absoluteUrl("/pricing")}`,
     "",
     "## Services",
-    ...services.flatMap((item) => [
+    ...allServices.flatMap((item) => [
       `### ${item.title}`,
       item.seo.description,
       `Page: ${absoluteUrl(`/services/${item.slug}`)}`,

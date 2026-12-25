@@ -5,7 +5,9 @@ import { Picture } from "@/components/Picture";
 import { Team } from "@/components/Team";
 import { Trades } from "@/components/Trades";
 import { Why } from "@/components/Why";
+import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/data/metadata";
+import { aboutData } from "@/data/structured";
 
 export const metadata: Metadata = pageMetadata(
   "/about",
@@ -35,6 +37,7 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutData} />
       <PageHero
         crumbs={[{ href: "/about", label: "About" }]}
         title="We make websites for people busy running a business"

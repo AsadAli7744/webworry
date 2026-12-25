@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteLink, WhatsAppLink } from "@/components/links";
 import { PageHero } from "@/components/PageHero";
+import { costFaqs } from "@/data/faqs";
 import { costGuide } from "@/data/guides";
 import { pageMetadata } from "@/data/metadata";
 import { packages } from "@/data/packages";
 import { guideData } from "@/data/structured";
+import { teamByline } from "@/data/team";
 
 const path = `/guides/${costGuide.slug}`;
 
@@ -14,6 +17,7 @@ export const metadata: Metadata = pageMetadata(
   path,
   costGuide.seoTitle,
   costGuide.description,
+  costGuide.slug,
 );
 
 const sources = [
@@ -40,7 +44,7 @@ export default function CostGuidePage() {
         <div className="text guide">
           <p>
             <small>
-              By WebWorry. Updated{" "}
+              By <Link href="/about">{teamByline}</Link>. Updated{" "}
               <time dateTime={costGuide.updated}>
                 {new Date(costGuide.updated).toLocaleDateString("en-US", {
                   dateStyle: "long",
@@ -55,8 +59,10 @@ export default function CostGuidePage() {
             Published 2026 estimates put a professionally designed website at
             $500 to $10,000 or more with a freelancer, and $3,000 to $30,000 or
             more with an agency. Building it yourself costs far less money and a
-            lot more of your time. Our own packages sit below those ranges: $100
-            for 3 to 5 pages, $249 for 10 to 12, and $499 for up to 25.
+            lot more of your time (see{" "}
+            <Link href="/compare">our comparison with website builders</Link>).
+            Our own packages sit below those ranges: $100 for 3 to 5 pages, $249
+            for 10 to 12, and $499 for up to 25.
           </p>
 
           <h2>Typical prices by route</h2>
@@ -140,6 +146,14 @@ export default function CostGuidePage() {
             part of the package price.
           </p>
 
+          <h2>How to compare quotes fairly</h2>
+          <p>
+            Put the quotes side by side and check the same things in each: the
+            number of pages, the phone version, who owns the domain, and what a
+            later change costs. A cheap quote with a long list of extras can
+            cost more than a clear one, so ask for the full figure in writing.
+          </p>
+
           <h2>Questions to ask before you pay anyone</h2>
           <ul>
             <li>
@@ -196,6 +210,7 @@ export default function CostGuidePage() {
           <WhatsAppLink className="btn line">Ask on WhatsApp</WhatsAppLink>
         </aside>
       </article>
+      <FaqSection title="Questions about our prices" items={costFaqs} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { services } from "@/data/services";
+import { allServices } from "@/data/services";
 import { site, whatsappUrl } from "@/data/site";
 import { Picture } from "./Picture";
 
@@ -15,8 +15,10 @@ const company = [
   { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
   { href: "/guides/small-business-website-cost", label: "Website cost guide" },
+  { href: "/compare", label: "Compare" },
   { href: "/about", label: "About" },
   { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
 ];
 
 const listed = [
@@ -25,6 +27,9 @@ const listed = [
   "startup-website-design",
   "website-redesign",
   "website-repairs-and-updates",
+  "restaurant-website-design",
+  "law-firm-website-design",
+  "accountant-website-design",
 ];
 
 export function Footer() {
@@ -56,7 +61,7 @@ export function Footer() {
           <div>
             <h3>Services</h3>
             <ul>
-              {services
+              {allServices
                 .filter((service) => listed.includes(service.slug))
                 .map((service) => (
                   <li key={service.slug}>

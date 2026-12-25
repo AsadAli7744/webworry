@@ -22,7 +22,7 @@ const slides: Slide[] = [
   {
     tab: "No website yet",
     hint: "Get your business online properly",
-    title: "Look as good online as you do in person",
+    title: "Small business websites that look as good as you do in person",
     text: "WebWorry designs and builds websites for small businesses and startups across the US. Packages start at $100.",
     action: "Get a quote",
     photo: "hero-cafe",

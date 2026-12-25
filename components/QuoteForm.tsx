@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { packages } from "@/data/packages";
 import { site, whatsappUrl } from "@/data/site";
 import { QUOTE_EVENT, type QuoteRequest } from "./links";
+import { track } from "./pixel";
 
 const businessTypes = [
   "Restaurant, cafe or food",
@@ -35,13 +36,17 @@ const joinWithAnd = (items: string[]) =>
   items.join(", ").replace(/, ([^,]*)$/, " and $1");
 
 /**
- * Turns the answers into a ready-made message. Nothing is stored or sent by the
- * website: the visitor sends the message from their own WhatsApp or email.
+ * Sends the answers to /api/quote, which saves and emails them. If that fails, it turns
+ * them into a ready-made message to send from WhatsApp or email instead, so a
+ * request is never lost.
  */
 export function QuoteForm() {
   const [values, setValues] = useState(empty);
   const [missing, setMissing] = useState<Field[]>([]);
   const [message, setMessage] = useState<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [website, setWebsite] = useState("");
+  const thanks = useRef<HTMLDivElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const send = useRef<HTMLAnchorElement>(null);
 
@@ -71,8 +76,16 @@ export function QuoteForm() {
     if (message) send.current?.focus();
   }, [message]);
 
-  const submit = (event: FormEvent) => {
+  useEffect(() => {
+    if (status !== "sent") return;
+    // The form is much taller than the reply, so bring the reply into view.
+    thanks.current?.focus({ preventScroll: true });
+    thanks.current?.scrollIntoView({ block: "center", behavior: "instant" });
+  }, [status]);
+
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (status === "sending") return;
     const gaps = (Object.keys(required) as Field[]).filter(
       (key) => !values[key].trim(),
     );
@@ -90,7 +103,27 @@ export function QuoteForm() {
       `Package: ${values.package}`,
       values.message.trim(),
     ];
-    setMessage(lines.filter(Boolean).join("\n"));
+    setMessage(null);
+    setStatus("sending");
+    let sent = false;
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, website }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      sent = response.ok && (await response.json()).ok === true;
+    } catch {
+      // Offline, too slow or not set up. The message below takes over.
+    }
+    if (sent) {
+      setStatus("sent");
+      track("Lead");
+    } else {
+      setStatus("idle");
+      setMessage(lines.filter(Boolean).join("\n"));
+    }
   };
 
   const field = (key: Field) => ({
@@ -110,6 +143,20 @@ export function QuoteForm() {
     })),
     { value: "Not sure yet", title: "Not sure", text: "Advise me" },
   ];
+
+  if (status === "sent") {
+    return (
+      <div className="done" role="status" tabIndex={-1} ref={thanks}>
+        <p>
+          <b>Thank you, we have your request.</b>
+        </p>
+        <p>
+          We’ll reply to {values.reach.trim()}. If that isn’t right, message us
+          on WhatsApp at {site.whatsapp.display}.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <form ref={form} onSubmit={submit} noValidate>
@@ -171,19 +218,33 @@ export function QuoteForm() {
           onChange={(event) => change("message", event.target.value)}
         />
       </div>
+      <div className="trap" aria-hidden="true">
+        <label htmlFor="quote-website">Leave this empty</label>
+        <input
+          id="quote-website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+        />
+      </div>
       {missing.length > 0 && (
         <p className="err f" id="quote-error" role="alert">
           Please add {joinWithAnd(missing.map((key) => required[key]))}.
         </p>
       )}
-      <button className="btn f" type="submit">
-        Continue
+      <button
+        className="btn f"
+        type="submit"
+        aria-disabled={status === "sending"}
+      >
+        {status === "sending" ? "Sending…" : "Send my request"}
       </button>
       {message && (
         <div className="done" role="status">
           <p>
-            <b>Your message is ready.</b> Press the button to open it in
-            WhatsApp, then press send.
+            <b>One more step.</b> Your message is ready. Press the button to
+            open it in WhatsApp, then press send.
           </p>
           <a
             ref={send}

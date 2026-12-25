@@ -1,5 +1,6 @@
 import type { ConceptSlug } from "./work";
 import type { Faq } from "./faqs";
+import { trades } from "./trades";
 
 export type Service = {
   slug: string;
@@ -32,9 +33,9 @@ export const services: Service[] = [
     ],
     goodFor: "Local shops, clinics, law firms, accountants and trades",
     seo: {
-      title: "Small Business Websites from $100",
+      title: "Affordable Website Design for Small Business",
       description:
-        "Get a small business website that explains what you do and brings in calls. 3 to 5 pages for $100, 10 to 12 pages for $249, designed for phones too.",
+        "Affordable website design for small businesses. 3 to 5 pages for $100 or 10 to 12 for $249, designed for phones and priced before work starts.",
     },
     headline: "A small business website that answers before customers ask",
     intro:
@@ -46,7 +47,7 @@ export const services: Service[] = [
       },
       {
         title: "Give every main service its own page",
-        text: "Someone searching for a divorce lawyer or a leather sofa repair wants a page about exactly that. On the Business package, each main service gets a page of its own, which helps visitors and gives search engines something specific to show.",
+        text: "Someone searching for a divorce lawyer or a leather sofa repair wants a page about exactly that. On the Standard package, each main service gets a page of its own, which helps visitors and gives search engines something specific to show.",
       },
       {
         title: "Make the next step obvious",
@@ -54,7 +55,7 @@ export const services: Service[] = [
       },
     ],
     price:
-      "Most new business websites fit the Starter package at $100 for 3 to 5 pages, or the Business package at $249 for 10 to 12 pages.",
+      "Most new business websites fit the Basic package at $100 for 3 to 5 pages, or the Standard package at $249 for 10 to 12 pages.",
     concepts: ["law", "clinic", "barber"],
     faqs: [
       {
@@ -70,7 +71,7 @@ export const services: Service[] = [
       {
         question: "Can I start small and add pages later?",
         answer:
-          "Yes. A Starter website can grow. When you need more pages, we’ll quote them separately.",
+          "Yes. A Basic website can grow. When you need more pages, we’ll quote them separately.",
       },
     ],
     related: ["booking-websites", "seo-friendly-websites", "website-redesign"],
@@ -108,13 +109,13 @@ export const services: Service[] = [
       },
     ],
     price:
-      "Smaller stores fit the Advanced package at $499 for up to 25 pages. A bigger range or special features get a custom quote. Your payment provider charges its own fees.",
+      "Online stores are part of the Premium package at $499. It covers up to 25 pages, a cart, a payment gateway and 30 products uploaded for you. A bigger range or special features get a custom quote. Your payment provider charges its own fees.",
     concepts: ["store", "florist", "furniture"],
     faqs: [
       {
         question: "Does each product count as a page?",
         answer:
-          "Tell us how many products you have and we’ll confirm how the package applies before anything starts. Larger ranges get a custom quote.",
+          "The Premium package includes uploading 30 products. Tell us how many you have, and we’ll confirm how they fit within the 25 pages before anything starts. Larger ranges get a custom quote.",
       },
       {
         question: "Which payment methods can I accept?",
@@ -166,7 +167,7 @@ export const services: Service[] = [
       },
     ],
     price:
-      "Most first launches fit the Starter package at $100 for 3 to 5 pages. You can move up when the product does.",
+      "Most first launches fit the Basic package at $100 for 3 to 5 pages. You can move up when the product does.",
     concepts: ["startup", "store", "furniture"],
     faqs: [
       {
@@ -224,7 +225,7 @@ export const services: Service[] = [
       },
     ],
     price:
-      "Booking and quote forms are part of the Business package at $249 for 10 to 12 pages. Outside booking services may charge their own subscription.",
+      "Booking and quote forms are part of the Standard package at $249 for 10 to 12 pages. Outside booking services may charge their own subscription.",
     concepts: ["clinic", "barber", "restaurant"],
     faqs: [
       {
@@ -240,7 +241,7 @@ export const services: Service[] = [
       {
         question: "Can customers pay a deposit?",
         answer:
-          "It’s possible with a payment or booking service that supports it. We’ll look at your case and quote it.",
+          "A payment gateway is part of the Premium package. With the Standard package, tell us what you need and we’ll quote it.",
       },
     ],
     related: [
@@ -282,7 +283,7 @@ export const services: Service[] = [
       },
     ],
     price:
-      "A single menu page can fit the Starter package at $100. Several menus, a gallery or a larger catalog suit the Business package at $249.",
+      "A single menu page can fit the Basic package at $100. Several menus, a gallery or a larger catalog suit the Standard package at $249.",
     concepts: ["restaurant", "florist", "store"],
     faqs: [
       {
@@ -320,15 +321,15 @@ export const services: Service[] = [
     seo: {
       title: "SEO-Friendly Website Design",
       description:
-        "SEO-friendly website design with clear titles, headings, page addresses and a sitemap, included in every WebWorry package from $100.",
+        "SEO-friendly website design: page titles in every package from $100, on-page SEO from $249 and advanced SEO in the $499 package.",
     },
-    headline: "SEO-friendly website design, included as standard",
+    headline: "SEO-friendly website design, from the first page",
     intro:
       "We set each page up so Google can understand what it’s about. Nobody can honestly promise a first-place ranking, but a clear structure is where it starts.",
     sections: [
       {
         title: "What we set up",
-        text: "Every page gets its own title and description, one main heading, a readable address and links to related pages. Photos get descriptions, and a sitemap tells search engines which pages exist.",
+        text: "Every website gets page titles. On-page SEO adds descriptions, one main heading for each page, readable addresses, links to related pages and photo descriptions. A sitemap then tells search engines which pages exist.",
       },
       {
         title: "What only you can add",
@@ -340,7 +341,7 @@ export const services: Service[] = [
       },
     ],
     price:
-      "This setup is part of every package, from $100. Ongoing SEO work, such as writing new articles each month, isn’t included and is quoted separately.",
+      "Page titles are part of the Basic package at $100. On-page SEO comes with Standard at $249, and advanced SEO with Premium at $499. Ongoing SEO work, such as writing new articles each month, isn’t included and is quoted separately.",
     concepts: ["restaurant", "law", "furniture"],
     faqs: [
       {
@@ -504,10 +505,17 @@ export const serviceGroups = [
     title: "Improve what you have",
     slugs: ["website-redesign", "website-repairs-and-updates"],
   },
+  {
+    title: "For your type of business",
+    slugs: trades.map(({ slug }) => slug),
+  },
 ];
 
+/** Every page under /services, including the ones for one type of business. */
+export const allServices: Service[] = [...services, ...trades];
+
 export const serviceBySlug = (slug: string) => {
-  const service = services.find((item) => item.slug === slug);
+  const service = allServices.find((item) => item.slug === slug);
   if (!service) throw new Error(`Unknown service: ${slug}`);
   return service;
 };

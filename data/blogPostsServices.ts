@@ -21,7 +21,7 @@ export const servicePosts: BlogPost[] = [
     group: "service",
     service: "small-business-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Most people look a business up before they call or visit. A small business website only has to answer their questions quickly and make contacting you easy. Here are the pages that do most of that work, and how to decide what else you need.",
     sections: [
@@ -60,10 +60,11 @@ export const servicePosts: BlogPost[] = [
       {
         title: "How many pages is enough?",
         paragraphs: [
-          "Most new business websites fit in 3 to 5 pages, which is our Starter package at $100. A business with several services, a gallery or a team usually needs 10 to 12 pages, which is our Business package at $249. Domain and hosting are separate costs paid directly by you.",
+          "Most new business websites fit in 3 to 5 pages, which is our Basic package at $100. A business with several services, a gallery or a team usually needs 10 to 12 pages, which is our Standard package at $249. Domain and hosting are separate costs paid directly by you.",
         ],
       },
     ],
+    next: "Would you rather have someone plan and build them? See our [small business websites](/services/small-business-websites), or our [accountant website design](/services/accountant-website-design) if you run a practice.",
     faqs: [
       {
         question: "How many pages should a small business website have?",
@@ -110,7 +111,7 @@ export const servicePosts: BlogPost[] = [
     group: "service",
     service: "ecommerce-website-design",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Selling online is mostly about removing doubts. Shoppers can’t touch the product, so your pages have to answer every question they would ask in the shop. This checklist covers what a small online store needs before it opens.",
     sections: [
@@ -148,15 +149,16 @@ export const servicePosts: BlogPost[] = [
       {
         title: "Start with the range you can manage",
         paragraphs: [
-          "A small shop doesn’t need hundreds of products on day one. Launch with the best sellers, photograph them well and add more as orders come in. Smaller stores fit our Advanced package at $499 for up to 25 pages. A bigger range or special features get a custom quote.",
+          "A small shop doesn’t need hundreds of products on day one. Launch with the best sellers, photograph them well and add more as orders come in. Smaller stores fit our Premium package at $499 for up to 25 pages. A bigger range or special features get a custom quote.",
         ],
       },
     ],
+    next: "If you want the store built for you, see what goes into our [ecommerce website design](/services/ecommerce-website-design).",
     faqs: [
       {
         question: "How much does it cost to build an online store?",
         answer:
-          "It depends on the size of the range and the features you need. Smaller stores fit our Advanced package at $499 for up to 25 pages, and larger ones get a custom quote. Payment providers also charge their own fees.",
+          "It depends on the size of the range and the features you need. Smaller stores fit our Premium package at $499 for up to 25 pages, and larger ones get a custom quote. Payment providers also charge their own fees.",
       },
       {
         question: "What should an ecommerce product page include?",
@@ -198,7 +200,7 @@ export const servicePosts: BlogPost[] = [
     group: "service",
     service: "startup-website-design",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "A startup’s first website has one job: help the right person understand the idea in seconds and take the next step. You don’t need a huge site to launch. You need a sharp one.",
     sections: [
@@ -229,10 +231,11 @@ export const servicePosts: BlogPost[] = [
       {
         title: "Get ready for investors and first users",
         paragraphs: [
-          "Investors and early users will look you up. Make sure your site loads quickly on a phone, your contact details are easy to find and your messaging is consistent with your pitch. Most first launches fit our Starter package at $100 for 3 to 5 pages, and you can move up as the product grows.",
+          "Investors and early users will look you up. Make sure your site loads quickly on a phone, your contact details are easy to find and your messaging is consistent with your pitch. Most first launches fit our Basic package at $100 for 3 to 5 pages, and you can move up as the product grows.",
         ],
       },
     ],
+    next: "If you’d like help with the first version, see our [startup website design](/services/startup-website-design).",
     faqs: [
       {
         question: "What pages does a startup website need at launch?",
@@ -252,7 +255,7 @@ export const servicePosts: BlogPost[] = [
       {
         question: "How much does a startup website cost?",
         answer:
-          "Most first launches fit our Starter package at $100 for 3 to 5 pages. Larger or more custom sites are quoted after we understand what you need.",
+          "Most first launches fit our Basic package at $100 for 3 to 5 pages. Larger or more custom sites are quoted after we understand what you need.",
       },
       {
         question: "Can I change the website after launch?",
@@ -266,7 +269,7 @@ export const servicePosts: BlogPost[] = [
     slug: "online-booking-for-local-businesses",
     cover: { kind: "photo", name: "planning", alt: "Hands on a laptop beside printed plans" },
     title: "Online booking for local businesses: a form or a booking system?",
-    seoTitle: "Online Booking for Local Businesses: Form or System?",
+    seoTitle: "Online Booking Form or System? How to Choose",
     description:
       "Should your salon, clinic, restaurant or gym use a booking form or a full booking system? How each works, what they cost and how to choose.",
     keyword: "booking website for small business",
@@ -279,7 +282,7 @@ export const servicePosts: BlogPost[] = [
     group: "service",
     service: "booking-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Customers like to book when it suits them, not only when you can answer the phone. There are two ways to do it on your website, and the right one depends on how your business runs.",
     sections: [
@@ -314,10 +317,11 @@ export const servicePosts: BlogPost[] = [
       {
         title: "Put the booking button everywhere",
         paragraphs: [
-          "Place the booking button at the top of every page and again at the end of your service pages. On a phone, it should be one tap away. Booking and quote forms are part of our Business package at $249 for 10 to 12 pages.",
+          "Place the booking button at the top of every page and again at the end of your service pages. On a phone, it should be one tap away. Booking and quote forms are part of our Standard package at $249 for 10 to 12 pages.",
         ],
       },
     ],
+    next: "See how we set up [booking websites](/services/booking-websites) for restaurants, salons, clinics and gyms.",
     faqs: [
       {
         question: "Can I use my existing booking software?",
@@ -342,7 +346,7 @@ export const servicePosts: BlogPost[] = [
       {
         question: "How much does a booking website cost?",
         answer:
-          "Booking and quote forms are part of our Business package at $249. Outside booking services may charge their own subscription.",
+          "Booking and quote forms are part of our Standard package at $249. Outside booking services may charge their own subscription.",
       },
     ],
     related: ["website-for-salons-and-barbers", "website-for-clinics-and-dental-practices", "website-for-restaurants-and-cafes"],
@@ -364,7 +368,7 @@ export const servicePosts: BlogPost[] = [
     group: "service",
     service: "menu-and-catalog-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "The menu is the most visited page on most food business websites. If it is a heavy PDF that is hard to read on a phone, you are losing diners before they ever sit down.",
     sections: [
@@ -394,7 +398,7 @@ export const servicePosts: BlogPost[] = [
       {
         title: "Keep it current",
         paragraphs: [
-          "An out-of-date menu or wrong price causes arguments at the table. Make the menu a page you can change quickly. A single menu page can fit our Starter package at $100. Several menus, a gallery or a larger catalog suit the Business package at $249.",
+          "An out-of-date menu or wrong price causes arguments at the table. Make the menu a page you can change quickly. A single menu page can fit our Basic package at $100. Several menus, a gallery or a larger catalog suit the Standard package at $249.",
         ],
       },
       {
@@ -404,6 +408,7 @@ export const servicePosts: BlogPost[] = [
         ],
       },
     ],
+    next: "We build [online menus and catalogs](/services/menu-and-catalog-websites) on their own, or as part of a full [restaurant website design](/services/restaurant-website-design).",
     faqs: [
       {
         question: "Should I put my menu on my website as a PDF?",
@@ -450,7 +455,7 @@ export const servicePosts: BlogPost[] = [
     group: "service",
     service: "seo-friendly-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Search engine optimization, or SEO, is how a website makes itself easy for Google and customers to understand. Most of the basics are decisions made while building the site. This checklist covers them in plain words. No one can promise a ranking, but a well-built site gives you a fair chance.",
     sections: [
@@ -481,10 +486,11 @@ export const servicePosts: BlogPost[] = [
       {
         title: "Help search engines find your pages",
         paragraphs: [
-          "A sitemap lists your pages. A robots file tells crawlers what they may visit. Once the site is live, submit the sitemap in Google Search Console. This setup is part of every package we build, from $100. Ongoing SEO work, such as writing new articles each month, is quoted separately.",
+          "A sitemap lists your pages. A robots file tells crawlers what they may visit. Once the site is live, submit the sitemap in Google Search Console. With us, page titles come with every package, on-page SEO with Standard and advanced SEO with Premium. Ongoing SEO work, such as writing new articles each month, is quoted separately.",
         ],
       },
     ],
+    next: "If you’d rather not do this yourself, see our [SEO-friendly website design](/services/seo-friendly-websites).",
     faqs: [
       {
         question: "How long does SEO take to work?",
@@ -509,7 +515,7 @@ export const servicePosts: BlogPost[] = [
       {
         question: "Is basic SEO included in your packages?",
         answer:
-          "Yes. Page titles, descriptions, headings, a sitemap and mobile-friendly design are part of every package. Ongoing SEO work is quoted separately.",
+          "Yes. Every package is mobile friendly and includes page titles. On-page SEO, such as descriptions and headings, comes with the Standard package at $249, and advanced SEO with Premium at $499. Ongoing SEO work is quoted separately.",
       },
     ],
     related: ["small-business-website-pages", "website-maintenance-and-updates", "when-to-redesign-your-website"],
@@ -531,7 +537,7 @@ export const servicePosts: BlogPost[] = [
     group: "service",
     service: "website-redesign",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Websites age quietly. The business changes, phones change and expectations change, while the site stays the same. These are the signs it may be time for a redesign, and how to be sure before you spend money.",
     sections: [
@@ -546,7 +552,7 @@ export const servicePosts: BlogPost[] = [
           "You can’t update it without help.",
           "It looks older than your competitors’.",
           "Contact details or prices are out of date.",
-          "Few visitors become enquiries.",
+          "Few visitors get in touch.",
         ],
       },
       {
@@ -574,6 +580,7 @@ export const servicePosts: BlogPost[] = [
         ],
       },
     ],
+    next: "If you’ve decided it’s time, see how our [website redesign services](/services/website-redesign) work.",
     faqs: [
       {
         question: "How often should a small business redesign its website?",
@@ -620,7 +627,7 @@ export const servicePosts: BlogPost[] = [
     group: "service",
     service: "website-repairs-and-updates",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Most websites don’t need to be rebuilt. They need a fix, a new page or an update. Knowing which is which saves money and avoids starting over for no reason.",
     sections: [
@@ -660,6 +667,7 @@ export const servicePosts: BlogPost[] = [
         ],
       },
     ],
+    next: "We take on [website repairs and updates](/services/website-repairs-and-updates) one job at a time, and quote each one first.",
     faqs: [
       {
         question: "How much does it cost to update a website?",
@@ -674,7 +682,7 @@ export const servicePosts: BlogPost[] = [
       {
         question: "My contact form stopped working. What should I do?",
         answer:
-          "Tell us as soon as you notice. A broken form means lost enquiries, so it’s one of the first things to fix.",
+          "Tell us as soon as you notice. A broken form means lost requests, so it’s one of the first things to fix.",
       },
       {
         question: "Can you work on a website someone else built?",

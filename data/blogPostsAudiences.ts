@@ -19,9 +19,9 @@ export const audiencePosts: BlogPost[] = [
       "bakery website",
     ],
     group: "audience",
-    service: "menu-and-catalog-websites",
+    service: "restaurant-website-design",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "People choosing where to eat check the food, the menu and how to get a table, usually on a phone and often in a hurry. A good restaurant or cafe website answers all three on the first screen.",
     sections: [
@@ -57,10 +57,11 @@ export const audiencePosts: BlogPost[] = [
       {
         title: "Keep it honest and current",
         paragraphs: [
-          "Update dishes, prices and hours the moment they change. Only show reviews you can link back to a real source. Most cafe and restaurant sites fit our Business package at $249 for 10 to 12 pages, and a simple single-menu site fits Starter at $100.",
+          "Update dishes, prices and hours the moment they change. Only show reviews you can link back to a real source. Most cafe and restaurant sites fit our Standard package at $249 for 10 to 12 pages, and a simple single-menu site fits Basic at $100.",
         ],
       },
     ],
+    next: "If you want it built for you, see our [restaurant website design](/services/restaurant-website-design).",
     faqs: [
       {
         question: "What should a restaurant website include?",
@@ -70,7 +71,7 @@ export const audiencePosts: BlogPost[] = [
       {
         question: "Do I need online ordering on my restaurant website?",
         answer:
-          "Only if you offer takeaway or delivery. If you do, link to your ordering service from the home page and the menu.",
+          "Only if you offer takeout or delivery. If you do, link to your ordering service from the home page and the menu.",
       },
       {
         question: "How do I get my restaurant found on Google?",
@@ -80,7 +81,7 @@ export const audiencePosts: BlogPost[] = [
       {
         question: "How much does a restaurant website cost?",
         answer:
-          "A simple single-menu site can fit our Starter package at $100. Several menus, a gallery or event pages suit the Business package at $249.",
+          "A simple single-menu site can fit our Basic package at $100. Several menus, a gallery or event pages suit the Standard package at $249.",
       },
       {
         question: "Can a small cafe or bakery use the same approach?",
@@ -107,7 +108,7 @@ export const audiencePosts: BlogPost[] = [
     group: "audience",
     service: "booking-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Most people choose a salon or barber by looking at the work and checking how easy it is to book. Your website should make both of those quick.",
     sections: [
@@ -138,10 +139,11 @@ export const audiencePosts: BlogPost[] = [
       {
         title: "Make it easy to find you",
         paragraphs: [
-          "Show the address, map, parking, hours and phone number. Keep your Google Business Profile matching your website. Salon sites usually fit our Business package at $249, and booking forms are part of it.",
+          "Show the address, map, parking, hours and phone number. Keep your Google Business Profile matching your website. Salon sites usually fit our Standard package at $249, and booking forms are part of it.",
         ],
       },
     ],
+    next: "See how our [booking websites](/services/booking-websites) handle appointment requests.",
     faqs: [
       {
         question: "What should a salon website include?",
@@ -161,7 +163,7 @@ export const audiencePosts: BlogPost[] = [
       {
         question: "How much does a salon website cost?",
         answer:
-          "Most salon and barber websites fit our Business package at $249 for 10 to 12 pages, including a booking or quote form. A very simple site fits Starter at $100.",
+          "Most salon and barber websites fit our Standard package at $249 for 10 to 12 pages, including a booking or quote form. A very simple site fits Basic at $100.",
       },
       {
         question: "How do I get new customers from Google?",
@@ -169,7 +171,7 @@ export const audiencePosts: BlogPost[] = [
           "Keep your Google Business Profile accurate, use your area and services in page titles and headings, and make sure the site works well on phones.",
       },
     ],
-    related: ["online-booking-for-local-businesses", "seo-for-a-new-business-website", "small-business-website-pages"],
+    related: ["online-booking-for-local-businesses", "seo-for-a-new-business-website", "website-for-gyms-and-fitness-studios"],
   },
   {
     slug: "website-for-clinics-and-dental-practices",
@@ -188,7 +190,7 @@ export const audiencePosts: BlogPost[] = [
     group: "audience",
     service: "small-business-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Choosing a clinic is a decision about trust. New patients want to know what you treat, who they will see and how to book, and they want to feel calm doing it. Clear, honest pages help.",
     sections: [
@@ -223,10 +225,11 @@ export const audiencePosts: BlogPost[] = [
       {
         title: "Stay accurate and follow the rules",
         paragraphs: [
-          "Health businesses have rules about what they can claim and how they handle personal data. Make sure what you publish is accurate and check your local requirements. Clinic sites often fit our Business package at $249 for 10 to 12 pages.",
+          "Health businesses have rules about what they can claim and how they handle personal data. Make sure what you publish is accurate and check your local requirements. Clinic sites often fit our Standard package at $249 for 10 to 12 pages.",
         ],
       },
     ],
+    next: "See how our [booking websites](/services/booking-websites) handle appointment requests without asking for medical details.",
     faqs: [
       {
         question: "What should a dental practice website include?",
@@ -251,7 +254,7 @@ export const audiencePosts: BlogPost[] = [
       {
         question: "How much does a clinic website cost?",
         answer:
-          "Most clinic websites fit our Business package at $249 for 10 to 12 pages. A smaller practice may fit Starter at $100.",
+          "Most clinic websites fit our Standard package at $249 for 10 to 12 pages. A smaller practice may fit Basic at $100.",
       },
     ],
     related: ["online-booking-for-local-businesses", "small-business-website-pages", "seo-for-a-new-business-website"],
@@ -260,7 +263,7 @@ export const audiencePosts: BlogPost[] = [
     slug: "website-for-law-firms-and-accountants",
     cover: { kind: "devices", concept: "law" },
     title: "Website for a law firm or accountant: clear, credible and easy to contact",
-    seoTitle: "Law Firm and Accountant Website: Clear and Credible",
+    seoTitle: "Law Firm and Accountant Websites: What to Include",
     description:
       "How a law firm or accounting practice website earns trust: practice area pages, who you are, plain language and a simple way to start a conversation.",
     keyword: "law firm website design",
@@ -271,16 +274,16 @@ export const audiencePosts: BlogPost[] = [
       "lawyer website",
     ],
     group: "audience",
-    service: "small-business-websites",
+    service: "law-firm-website-design",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Clients hiring a lawyer or accountant want to know you understand their problem and that you are easy to talk to. A professional services website wins them with clarity, not decoration.",
     sections: [
       {
         title: "Give each practice area its own page",
         paragraphs: [
-          "Someone with a tax question or a tenancy dispute wants a page about exactly that. Describe the problem, how you help and what the first step is. Specific pages also give search engines specific things to show.",
+          "Someone with a tax question or a lease dispute wants a page about exactly that. Describe the problem, how you help and what the first step is. Specific pages also give search engines specific things to show.",
         ],
       },
       {
@@ -292,22 +295,23 @@ export const audiencePosts: BlogPost[] = [
       {
         title: "Show who you are",
         paragraphs: [
-          "Photos, names, backgrounds and qualifications of the people clients will deal with build credibility. Include your licence or registration details where they apply.",
+          "Photos, names, backgrounds and qualifications of the people clients will deal with build credibility. Include your license or registration details where they apply.",
         ],
       },
       {
         title: "Make the first step easy",
         paragraphs: [
-          "Offer a phone number, an email and a short enquiry form. Say what happens after someone gets in touch and how quickly you reply. Avoid asking for sensitive information in a basic web form.",
+          "Offer a phone number, an email and a short contact form. Say what happens after someone gets in touch and how quickly you reply. Avoid asking for sensitive information in a basic web form.",
         ],
       },
       {
         title: "Follow the rules for your profession",
         paragraphs: [
-          "Legal and accounting bodies have rules on advertising and on what you can promise. Check them before you publish claims. Professional services sites often fit our Business package at $249 for 10 to 12 pages.",
+          "Legal and accounting bodies have rules on advertising and on what you can promise. Check them before you publish claims. Professional services sites often fit our Standard package at $249 for 10 to 12 pages.",
         ],
       },
     ],
+    next: "See what we include in [law firm website design](/services/law-firm-website-design) and [accountant website design](/services/accountant-website-design).",
     faqs: [
       {
         question: "What pages does a law firm website need?",
@@ -317,10 +321,10 @@ export const audiencePosts: BlogPost[] = [
       {
         question: "Should an accountant’s website list prices?",
         answer:
-          "If you can, show starting prices or explain how fees are worked out. It filters enquiries and builds trust.",
+          "If you can, show starting prices or explain how fees are worked out. It filters requests and builds trust.",
       },
       {
-        question: "Is a contact form safe for confidential enquiries?",
+        question: "Is a contact form safe for confidential questions?",
         answer:
           "Use the form to start a conversation, not to collect sensitive details. Tell visitors what not to include.",
       },
@@ -332,7 +336,7 @@ export const audiencePosts: BlogPost[] = [
       {
         question: "How much does a professional services website cost?",
         answer:
-          "Most fit our Business package at $249 for 10 to 12 pages, and a very small practice may fit Starter at $100.",
+          "Most fit our Standard package at $249 for 10 to 12 pages, and a very small practice may fit Basic at $100.",
       },
     ],
     related: ["small-business-website-pages", "seo-for-a-new-business-website", "when-to-redesign-your-website"],
@@ -341,20 +345,20 @@ export const audiencePosts: BlogPost[] = [
     slug: "website-for-contractors-and-trades",
     cover: { kind: "photo", name: "hero-maker", alt: "A craftsman holding a laptop in his workshop" },
     title: "Website for contractors and trades: win jobs before the phone rings",
-    seoTitle: "Contractor and Trades Website: Win More Enquiries",
+    seoTitle: "Contractor and Trades Website: Win More Jobs",
     description:
-      "What a contractor or tradesperson website needs: services, areas covered, photos of finished jobs, quick quote requests and a number that rings on one tap.",
+      "What a contractor website needs: services, areas covered, photos of finished jobs, quick quote requests and a number that rings on one tap.",
     keyword: "contractor website design",
     keywords: [
       "contractor website design",
-      "website for tradespeople",
+      "website for tradesmen",
       "plumber website",
       "electrician website",
     ],
     group: "audience",
     service: "booking-websites",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "When something breaks, people search on their phone and call the first business that looks reliable. A simple, fast website that shows what you do, where you work and how to reach you wins those calls.",
     sections: [
@@ -385,18 +389,19 @@ export const audiencePosts: BlogPost[] = [
       {
         title: "Keep it simple and fast",
         paragraphs: [
-          "Most trade websites don’t need many pages. Many fit our Starter package at $100 for 3 to 5 pages. If you offer many services or serve several towns, the Business package at $249 gives you room for a page of each.",
+          "Most trade websites don’t need many pages. Many fit our Basic package at $100 for 3 to 5 pages. If you offer many services or serve several towns, the Standard package at $249 gives you room for a page of each.",
         ],
       },
     ],
+    next: "See what goes into our [small business websites](/services/small-business-websites), including the quote request form.",
     faqs: [
       {
         question: "What should a plumber or electrician website include?",
         answer:
-          "Your services, the areas you cover, a tap-to-call number, photos of finished jobs, any licence or insurance details and a quick quote form.",
+          "Your services, the areas you cover, a tap-to-call number, photos of finished jobs, any license or insurance details and a quick quote form.",
       },
       {
-        question: "Do tradespeople need a website if they get work by word of mouth?",
+        question: "Do contractors need a website if they get work by word of mouth?",
         answer:
           "It’s worth having one. People who hear your name will still look you up, and a clear site backs up the recommendation.",
       },
@@ -413,16 +418,16 @@ export const audiencePosts: BlogPost[] = [
       {
         question: "How much does a trades website cost?",
         answer:
-          "Many fit our Starter package at $100 for 3 to 5 pages. Larger sites with a page for each service or area fit Business at $249.",
+          "Many fit our Basic package at $100 for 3 to 5 pages. Larger sites with a page for each service or area fit Standard at $249.",
       },
     ],
-    related: ["small-business-website-pages", "online-booking-for-local-businesses", "seo-for-a-new-business-website"],
+    related: ["small-business-website-pages", "online-booking-for-local-businesses", "website-for-photographers-and-creatives"],
   },
   {
     slug: "choosing-a-website-designer-for-us-small-business",
     cover: { kind: "photo", name: "contact", alt: "A shop owner at her door next to an open sign" },
     title: "Choosing a website designer for your US small business: what to check",
-    seoTitle: "Choosing a Website Designer for a US Small Business",
+    seoTitle: "How to Choose a Small Business Website Designer",
     description:
       "How US small businesses can choose a website designer: fixed prices, who owns the site, domain and hosting, communication and the questions to ask first.",
     keyword: "website designer for small business USA",
@@ -434,7 +439,7 @@ export const audiencePosts: BlogPost[] = [
     ],
     group: "audience",
     published: date,
-    updated: date,
+    updated: "2026-12-25",
     intro:
       "Hiring a website designer is easier when you know what to ask. These checks apply to any designer, whether they are down the road or work online from another country, as we do for businesses across the US.",
     sections: [
@@ -469,6 +474,7 @@ export const audiencePosts: BlogPost[] = [
         ],
       },
     ],
+    next: "To check us against the same list, start with our [small business websites](/services/small-business-websites) and our [prices](/pricing).",
     faqs: [
       {
         question: "Can a website designer outside the US build a site for my US business?",

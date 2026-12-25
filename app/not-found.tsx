@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 
-export const metadata: Metadata = { title: "Page not found" };
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page doesn’t exist.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

@@ -2,10 +2,15 @@
   "name": "webworry",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "start": "node server.mjs",
     "preview": "node scripts/preview.mjs",
+    "test": "node --test",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write ."
   },
@@ -13,6 +18,7 @@
     "@fontsource-variable/red-hat-display": "5.3.1",
     "@fontsource-variable/red-hat-text": "5.3.1",
     "next": "16.5.3",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

@@ -41,7 +41,7 @@ export const concepts: Concept[] = [
     thinking:
       "People choosing where to eat look at the food, then the menu, then how to get a table. The first screen handles all three, with one large photo and one red button.",
     pages: ["Home", "Menu", "Private dining", "Our kitchen", "Find us"],
-    package: "Business",
+    package: "Standard",
   },
   {
     slug: "florist",
@@ -58,7 +58,7 @@ export const concepts: Concept[] = [
     thinking:
       "Flower orders are often last minute. The headline answers the only question that matters, and prices sit right under it so nobody has to call to ask.",
     pages: ["Bouquets", "Weddings", "Subscriptions", "Delivery", "Visit"],
-    package: "Business",
+    package: "Standard",
   },
   {
     slug: "clinic",
@@ -82,7 +82,7 @@ export const concepts: Concept[] = [
       "Locations",
       "Book a visit",
     ],
-    package: "Business",
+    package: "Standard",
   },
   {
     slug: "law",
@@ -100,7 +100,7 @@ export const concepts: Concept[] = [
     thinking:
       "Clients want to know who they’ll be dealing with and what it might cost. The attorney’s portrait leads, and fees get their own place in the menu.",
     pages: ["Practice areas", "Attorneys", "Fees", "Contact"],
-    package: "Business",
+    package: "Standard",
   },
   {
     slug: "barber",
@@ -118,7 +118,7 @@ export const concepts: Concept[] = [
     thinking:
       "This one is short on purpose. A strong photo sets the tone, the price list is already on the first screen, and booking takes one tap.",
     pages: ["Services", "Barbers", "Shop", "Find us"],
-    package: "Starter",
+    package: "Basic",
   },
   {
     slug: "store",
@@ -136,7 +136,7 @@ export const concepts: Concept[] = [
     thinking:
       "A candle can’t be smelled online, so the photography has to carry the feeling. Products and prices follow straight after the opening image.",
     pages: ["Shop all", "Scents", "Gifts", "Refills", "Product pages", "Cart"],
-    package: "Advanced",
+    package: "Premium",
   },
   {
     slug: "startup",
@@ -154,7 +154,7 @@ export const concepts: Concept[] = [
     thinking:
       "New products are hard to picture. Showing the actual schedule under the headline explains more than another paragraph could.",
     pages: ["Product", "Pricing", "Customers", "Start free"],
-    package: "Starter",
+    package: "Basic",
   },
   {
     slug: "furniture",
@@ -172,6 +172,6 @@ export const concepts: Concept[] = [
     thinking:
       "Custom furniture is a big decision. Leading with the workshop shows who is making it, and a quote request suits it better than a cart.",
     pages: ["Tables", "Built-ins", "Repairs", "The workshop", "Get a quote"],
-    package: "Business",
+    package: "Standard",
   },
 ];
