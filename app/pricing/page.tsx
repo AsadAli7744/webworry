@@ -4,12 +4,9 @@ import { FaqSection } from "@/components/FaqSection";
 import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { Plans } from "@/components/Plans";
-import { WhatsAppLink } from "@/components/links";
 import { pricingFaqs } from "@/data/faqs";
 import { pageMetadata } from "@/data/metadata";
 import { packagesData } from "@/data/structured";
-import { comparison, packages } from "@/data/packages";
-import { site } from "@/data/site";
 
 export const metadata: Metadata = pageMetadata(
   "/pricing",
@@ -29,58 +26,11 @@ export default function PricingPage() {
       />
       <Plans heading={false} />
 
-      <section className="tbl">
-        <div className="w">
-          <h2>What each package covers</h2>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">
-                  <span className="sr">Feature</span>
-                </th>
-                {packages.map((item) => (
-                  <th scope="col" key={item.name}>
-                    {item.name}
-                    <span>{item.price}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {comparison.map((row) => (
-                <tr key={row.label}>
-                  <th scope="row">{row.label}</th>
-                  {row.values.map((value, index) => (
-                    <td key={packages[index].name}>
-                      {typeof value === "string" ? (
-                        value
-                      ) : value ? (
-                        "Yes"
-                      ) : (
-                        <span className="no">
-                          <span aria-hidden="true">–</span>
-                          <span className="sr">Not included</span>
-                        </span>
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="note">
-            Need 6 to 9 pages, or 13 to 25? Tell us which pages you have in
-            mind. We’ll suggest the closest package and confirm the price before
-            anything starts.
-          </p>
-          <WhatsAppLink className="btn order">
-            <span>
-              Order now on WhatsApp:{" "}
-              <span className="nobr">{site.whatsapp.display}</span>
-            </span>
-          </WhatsAppLink>
-        </div>
-      </section>
+      <p className="w readmore">
+        Need 6 to 9 pages, or 13 to 25? Tell us which pages you have in mind.
+        We’ll suggest the closest package and confirm the price before anything
+        starts.
+      </p>
 
       <section className="sep">
         <div className="w">
